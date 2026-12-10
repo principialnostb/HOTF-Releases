@@ -1,0 +1,22 @@
+[
+  {
+    "label": "tester-001",
+    "hash": "5fd28dca21607a1c84be70e706a203b27ebb90db90016ccba0fc4b134669c6f8",
+    "revoked": false
+  },
+  {
+    "label": "tester-002",
+    "hash": "96884dfe3b7f074d60e34dd5d3632bf61f660e83c987131d505fcf5ba5c438cf",
+    "revoked": false
+  },
+  {
+    "label": "tester-003",
+    "hash": "46610376305b1f3652be44c0497fd97ecf20ef20ed2f2ff39bbf095fb95fa4ac",
+    "revoked": false
+  },
+  {
+    "label": "tester-004",
+    "hash": "1132eeec1b95044dfdfc901c10b9bd48e20eaaea67bea0251904bf5fb089d5c3",
+    "revoked": false
+  }
+]

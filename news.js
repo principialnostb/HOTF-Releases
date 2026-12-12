@@ -84,3 +84,24 @@ function render(rows){
  document.querySelectorAll('[data-show=historyNews]').forEach(b=>b.onclick=()=>openReader(list[0]))
 }
 render(snapshot)
+
+// Read public static data only. Keep the bundled snapshot for offline use.
+const feedUrl='https://raw.githubusercontent.com/principialnostb/HOTF-Releases/site-news/news.json'
+const cacheKey='hotf.static.news'
+function applyFeed(rows){
+ if(!Array.isArray(rows)||!rows.length)return
+ if(reader.open)reader.addEventListener('close',()=>render(rows),{once:true})
+ else render(rows)
+}
+try{applyFeed(JSON.parse(localStorage.getItem(cacheKey)))}catch{}
+async function refreshReleases(){
+ try{
+  const res=await fetch(feedUrl,{cache:'no-cache'})
+  if(!res.ok)return
+  const rows=await res.json()
+  applyFeed(rows)
+  if(rows.length)localStorage.setItem(cacheKey,JSON.stringify(rows))
+ }catch{}
+}
+refreshReleases()
+setInterval(()=>{if(!document.hidden)refreshReleases()},600000)

@@ -1,0 +1,53 @@
+body{font-family:"Palatino Linotype",Palatino,Georgia,serif}
+main{height:100dvh;min-height:0;grid-template-columns:46% 1fr;grid-template-rows:clamp(54px,9vh,86px) 1fr clamp(60px,11vh,98px)}
+header,aside{grid-column:1/-1}
+nav button,.shots,.cta,.tag{font-family:inherit;font-weight:400;text-transform:none;font-size:clamp(17px,1.42vw,25px);letter-spacing:.02em;color:#f1d7a7}
+section{width:100%;padding:0}
+h1{font:bold min(2.1vw,3.55vh)/1.2 "Palatino Linotype",Palatino,Georgia,serif;letter-spacing:.22em;color:#e5c48c}
+h1 img{display:block;width:min(34vw,58vh);margin:auto}
+
+.tag{margin:2.6vh auto 3vh;font-size:clamp(16px,1.25vw,22px)}
+.cta{font-weight:bold;font-size:20px;height:clamp(44px,7vh,60px)}
+aside{font-size:17px;color:#e4c188}.shots img{height:min(6vh,52px)}
+#feed{align-self:center;justify-self:center;width:min(34vw,490px);margin:7vh 0 0 9vw;padding:16px 25px;background:linear-gradient(110deg,#090a0def,#181310da);border-block:1px solid #c3955e;box-shadow:0 12px 40px #0009,inset 0 0 0 4px #0e0c0999,inset 0 0 0 5px #b5915433}
+#feed h2{margin:0 0 9px;color:#edcf98;font-size:clamp(23px,2vw,34px);font-weight:400;display:flex;align-items:center;justify-content:center;gap:16px}
+#feed h2:before,#feed h2:after{content:'';height:1px;width:25%;background:linear-gradient(90deg,transparent,#bc9259)}
+#feed h2:after{transform:rotate(180deg)}
+.entry{display:flex;width:100%;align-items:center;text-align:left;gap:15px;padding:1.55vh 0;border-top:1px solid #d5ab6745}
+.entry img{width:24%;aspect-ratio:1.55;object-fit:cover;border:1px solid #99754c}
+.entry span{min-width:0;font-size:clamp(17px,1.45vw,23px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entry small{display:block;color:#deb57e;font:12px Arial;letter-spacing:1px;margin-bottom:5px}
+.entry:after{content:'›';margin-left:auto;color:#e7bc78;font-size:26px}
+#feed>button{display:block;margin:auto;padding-top:8px;color:#eccb99;font-size:16px}
+#archive{margin-bottom:20px}
+@media(max-width:950px){#feed{width:40vw;margin-left:4vw;padding:10px 15px}nav button{font-size:16px}.entry img{display:none}.entry{gap:4px}.cta{width:255px}}
+@media(max-width:660px) and (orientation:portrait),(max-aspect-ratio:4/5){
+main{grid-template-columns:100%;grid-template-rows:84px 1fr auto 7vh}
+header{flex-wrap:wrap}.audio span,.shots img{display:none}nav{order:3;width:100%;justify-content:space-between;gap:0}nav button{font-size:clamp(13px,3.6vw,18px)}
+h1{font-size:min(5vw,3vh)}h1 img{width:min(78vw,46vh)}
+#feed{margin:0;width:min(100%,480px);padding:6px 16px}#feed h2{font-size:21px;margin:0}.entry{padding:.75vh 0;gap:10px}.entry img{display:block;width:17%;max-width:76px}.entry span{font-size:17px}.entry small{font-size:10px;margin-bottom:2px}#feed>button{font-size:14px;padding-top:3px}.tag{margin:1vh auto 2vh}.meta{margin-top:11px;font-size:12px}aside,.shots{display:flex;font-size:14px;border:0}
+}
+@media(max-height:680px){.tag{display:none}.cta{margin-top:2vh}.entry{padding:4px 0}.entry img{max-height:42px}.meta{margin-top:9px}}
+@media(max-height:510px){main{grid-template-rows:48px 1fr 40px}#feed{padding:4px 10px;margin-top:0}#feed h2{font-size:18px;margin:0}.entry img,.shots img,.audio span{display:none}.entry span,#feed>button,nav button{font-size:14px}.entry small{font-size:10px}.cta{height:38px;font-size:16px}.meta{font-size:10px}nav{order:0;width:auto;gap:10px}.brand{font-size:14px;gap:2px}aside,.shots{display:flex;font-size:14px}}
+
+nav button{font-family:"Palatino Linotype",Palatino,Georgia,serif;color:#f3d9aa} @media(min-width:951px){nav button{font-size:clamp(19px,1.5vw,27px)}}
+
+
+h1 .relic{
+ display:flex;align-items:center;justify-content:center;
+ width: min(25vw,43vh);height:min(4.16vw,7.04vh);margin:-.15em auto 0;
+ background:url("launcher-icon.png") center/auto 100% no-repeat;
+ filter:drop-shadow(0 2px 2px #030200);
+}
+.relic::before,.relic::after{
+ content:"";width:42%;height:4px;
+ background:linear-gradient(to bottom,#ad9169 0 1px,#30231b 1px 3px,#816442 3px);
+ mask-image:linear-gradient(90deg,transparent,#000 76%,#000 92%,transparent);
+ clip-path:polygon(0 36%,90% 0,100% 50%,90% 100%,0 64%);
+}
+.relic::after{margin-left:auto;transform:scaleX(-1)}
+@media(max-width:660px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ h1 .relic{width:min(58vw,33vh);height:min(9.28vw,5.28vh)}
+}
+#version{font:13px Arial;color:#dbc299;letter-spacing:1px;border-left:1px solid #977749;padding:4px 0 4px 15px}
+@media(max-width:850px){#version{font-size:12px;padding-left:9px}.brand{gap:8px}}

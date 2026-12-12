@@ -1,0 +1,44 @@
+name: Publish portal news
+on:
+  release:
+    types: [published, edited, released, unpublished, deleted, prereleased]
+permissions:
+  contents: write
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update static news feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          printf '%s\n' '#!/bin/sh' 'echo "$GH_TOKEN"' > "$RUNNER_TEMP/askpass.sh"
+          chmod 700 "$RUNNER_TEMP/askpass.sh"
+          export GIT_ASKPASS="$RUNNER_TEMP/askpass.sh"
+          git config credential.username x-access-token
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin refs/heads/site-news
+            git checkout -q --detach FETCH_HEAD
+            node <<'JS'
+            const fs = require('node:fs')
+            const {action,release:r} = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH))
+            const news = JSON.parse(fs.readFileSync('news.json'))
+            const rows = news.filter(x=>x.tag_name!==r.tag_name && x.id!==r.id)
+            if (!r.draft && !r.prerelease && r.published_at && !['deleted','unpublished'].includes(action)) {
+              const {id,tag_name,name,body,published_at}=r
+              rows.push({id,tag_name,name,body,published_at})
+            }
+            rows.sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))
+            fs.writeFileSync('news.json',JSON.stringify(rows,null,2)+'\n')
+            JS
+            git add news.json
+            git diff --cached --quiet && exit 0
+            git commit -m 'Sync portal news with release event'
+            git push origin HEAD:refs/heads/site-news && exit 0
+          done
+          exit 1

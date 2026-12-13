@@ -2,7 +2,7 @@ const repo='https://github.com/principialnostb/HOTF-Releases/releases'
 const reader=document.querySelector('#historyNews')
 const archive=reader.querySelector('#archive')
 const page=reader.querySelector('.page')
-const labels={'v0.3.8':'Зал павших','v0.3.7':'Две новые комнаты'}
+const labels={'v0.3.11':'Последний приют','v0.3.8':'Зал павших','v0.3.7':'Две новые комнаты'}
 const dateOf=r=>new Date(r.published_at).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric'})
 const art=r=>r.tag_name==='v0.3.8'?'hall.png':r.tag_name==='v0.3.7'?'desk.png':'altar.png'
 function add(parent,type,text,cls){
@@ -19,7 +19,7 @@ function heading(parent,r){
 }
 function articleFor(r){
  if(r.tag_name==='v0.3.8')return [...document.querySelector('#patch').content.querySelectorAll('h2,p')].slice(1)
- const body=r.tag_name==='v0.3.7'?'В крипте появились две новые комнаты и новые элементы декора. Тестовую комнату убрали.\n## Меню и запуск\nОбновили интерфейс. Лаунчер теперь получает обновления из нового публичного репозитория.':r.body
+ const body=r.tag_name==='v0.3.11'?snapshot.find(x=>x.tag_name===r.tag_name).body.split('\n').slice(1).join('\n'):r.tag_name==='v0.3.7'?'В крипте появились две новые комнаты и новые элементы декора. Тестовую комнату убрали.\n## Меню и запуск\nОбновили интерфейс. Лаунчер теперь получает обновления из нового публичного репозитория.':r.body
  const box=document.createElement('div')
  for(let line of (body||'').split('\n').map(s=>s.trim()).filter(Boolean)){
   add(box,/^#+ /.test(line)?'h2':'p',line.replace(/^#+ /,'').replace(/^[-*] /,'• ').replaceAll('**',''))
@@ -71,6 +71,7 @@ function render(rows){
      ? 'Откройте второй путь в усыпальницу через Зал павших. Теперь в игре есть чат и список серверов.'
      : articleFor(r).find(el=>el.tagName==='P')?.textContent.replace(/^• /,'')
     if(summary)add(teaser,'span',summary,'summary')
+    if(r.tag_name==='v0.3.11')add(teaser,'span','Таверна, мост и три скелета в крипте.','brief')
     if(r.tag_name==='v0.3.8')add(teaser,'span','Новый путь в усыпальницу, чат и список серверов.','brief')
    }
    teaser.onclick=()=>openReader(r)

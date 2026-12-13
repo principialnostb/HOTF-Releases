@@ -57,7 +57,7 @@ nav button{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;text-sha
 <dialog id="setup"><span class="small">Лаунчер 1.0.1 · Windows x64</span><h2>Как начать игру</h2>
 <p>Скачайте и запустите HallsOfTheFallen-Setup.exe. В лаунчере введите код приглашения и нажмите «Продолжить». Выберите «Установить», а после загрузки — «Играть».</p>
 <p>Если у вас уже установлен прежний лаунчер, закройте его и откройте с привычного ярлыка. Дождитесь автоматического обновления. Скачивать установщик заново не нужно.</p>
-<p>Версия игры — <span id="setupVersion">0.3.8</span>. Для игры по сети она должна совпадать у всех участников.</p>
+<p>Версия игры — <span id="setupVersion">0.3.11</span>. Для игры по сети она должна совпадать у всех участников.</p>
 <a class="cta" href="https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe">Скачать лаунчер</a></dialog>
 <dialog id="gallery"><img alt="Кадр игры"><div><button aria-label="Назад">←</button><span></span><button aria-label="Вперёд">→</button></div></dialog>
 <script>
@@ -77,7 +77,7 @@ document.querySelectorAll('dialog').forEach(d=>{
 document.querySelectorAll('[data-show]').forEach(el=>el.onclick=()=>{
  document.querySelector('dialog[open]')?.close()
  if(el.dataset.show==='gallery')show(0)
- if(el.dataset.show==='setup')document.querySelector('#setupVersion').textContent=document.querySelector('#version').textContent.replace(/^v/,'')||'0.3.8'
+ if(el.dataset.show==='setup')document.querySelector('#setupVersion').textContent=document.querySelector('#version').textContent.replace(/^v/,'')||'0.3.11'
  document.getElementById(el.dataset.show).showModal()
 })
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -101,7 +101,7 @@ audio.onclick=async()=>{
  if(on)await ctx.resume();else await ctx.suspend()
  audio.ariaPressed=String(on);audio.querySelector('span').textContent=on?'Звук вкл':'Звук выкл'
 }
-</script><script src="snapshot.js"></script><script src="news.js?feed=1"></script></html>
+</script><script src="snapshot.js?feed=311"></script><script src="news.js?feed=311"></script></html>
 
 
 

@@ -27,14 +27,14 @@
     "assets": [
       {
         "name": "HallsOfTheFallen-Setup.exe",
-        "size": 75141120,
-        "digest": "sha256:eb25c03bd8920516c2572d1e59ff22f2887f7880015f70a096a5941658985f92",
+        "size": 75142144,
+        "digest": "sha256:28d9511c660753c00937c919e18c502e0a4ede3acd6fe8a2e4ae594ae312edbe",
         "state": "uploaded"
       },
       {
         "name": "halls-launcher.json",
         "size": 147,
-        "digest": "sha256:78c64ef6446aa22f59a79a6c697adc1963fe8acb37902a2d9b3c418432e74d81",
+        "digest": "sha256:530f8f164de8e77490ce70f630256bfbab43ab4e168ad8439aec06e5910addc4",
         "state": "uploaded"
       }
     ]
@@ -47,8 +47,8 @@
     "assets": [
       {
         "name": "HallsOfTheFallen-Setup.exe",
-        "size": 75141120,
-        "digest": "sha256:eb25c03bd8920516c2572d1e59ff22f2887f7880015f70a096a5941658985f92",
+        "size": 75142144,
+        "digest": "sha256:28d9511c660753c00937c919e18c502e0a4ede3acd6fe8a2e4ae594ae312edbe",
         "state": "uploaded"
       },
       {
@@ -66,7 +66,7 @@
       {
         "name": "halls-launcher.json",
         "size": 147,
-        "digest": "sha256:78c64ef6446aa22f59a79a6c697adc1963fe8acb37902a2d9b3c418432e74d81",
+        "digest": "sha256:530f8f164de8e77490ce70f630256bfbab43ab4e168ad8439aec06e5910addc4",
         "state": "uploaded"
       }
     ]
@@ -79,8 +79,8 @@
     "assets": [
       {
         "name": "HallsOfTheFallen-Setup.exe",
-        "size": 75141120,
-        "digest": "sha256:eb25c03bd8920516c2572d1e59ff22f2887f7880015f70a096a5941658985f92",
+        "size": 75142144,
+        "digest": "sha256:28d9511c660753c00937c919e18c502e0a4ede3acd6fe8a2e4ae594ae312edbe",
         "state": "uploaded"
       },
       {

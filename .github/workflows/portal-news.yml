@@ -1,5 +1,6 @@
 name: Publish portal news
 on:
+  workflow_dispatch:
   release:
     types: [published, edited, released, unpublished, deleted, prereleased]
 permissions:
@@ -13,6 +14,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
+          export NEWS_EVENT="$GITHUB_EVENT_PATH"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            export NEWS_EVENT="$RUNNER_TEMP/portal-release.json"
+            gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '{action:"published",release:.}' > "$NEWS_EVENT"
+          fi
           git init -q
           git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
           printf '%s\n' '#!/bin/sh' 'echo "$GH_TOKEN"' > "$RUNNER_TEMP/askpass.sh"
@@ -25,21 +31,22 @@ jobs:
             git fetch --depth=1 origin refs/heads/site-news
             git checkout -q --detach FETCH_HEAD
             node <<'JS'
-            const fs = require('node:fs')
-            const {action,release:r} = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH))
-            const news = JSON.parse(fs.readFileSync('news.json'))
-            const rows = news.filter(x=>x.tag_name!==r.tag_name && x.id!==r.id)
-            // Setup and Electron-only releases must not change the game version shown on the site or in WPF.
-            const files = new Set((r.assets || []).filter(a=>a.state==='uploaded').map(a=>a.name))
-            const game = /^v\d+\.\d+\.\d+$/.test(r.tag_name) && ['HallsOfTheFallen-game','HallsOfTheFallen-blocks'].some(base=>
-              files.has(base+'.json.gz') && files.has(base+'.pack.1'))
-            if (game && !r.draft && !r.prerelease && r.published_at && !['deleted','unpublished'].includes(action)) {
-              const {id,tag_name,name,body,published_at}=r
-              rows.push({id,tag_name,name,body,published_at})
-            }
-            rows.sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))
-            fs.writeFileSync('news.json',JSON.stringify(rows,null,2)+'\n')
-            JS
+          const fs = require('node:fs')
+          const {action,release:r} = JSON.parse(fs.readFileSync(process.env.NEWS_EVENT))
+          const news = JSON.parse(fs.readFileSync('news.json'))
+          const rows = news.filter(x=>x.tag_name!==r.tag_name && x.id!==r.id)
+          // Setup and Electron-only releases must not change the game version shown on the site or in WPF.
+          const files = new Set((r.assets || []).filter(a=>a.state==='uploaded').map(a=>a.name))
+          const game = /^v\d+\.\d+\.\d+$/.test(r.tag_name) && ['HallsOfTheFallen-game','HallsOfTheFallen-blocks'].some(base=>
+            files.has(base+'.json.gz') && files.has(base+'.pack.1'))
+          if (game && !r.draft && !r.prerelease && r.published_at && !['deleted','unpublished'].includes(action)) {
+            const {id,tag_name,name,body,published_at}=r
+            rows.push({id,tag_name,name,body,published_at})
+          }
+          rows.sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))
+          fs.writeFileSync('news.json',JSON.stringify(rows,null,2)+'\n')
+          console.log('Release',r.tag_name,'game assets',game,'news entries',rows.length)
+          JS
             git add news.json
             git diff --cached --quiet && exit 0
             git commit -m 'Sync portal news with release event'

@@ -1,6 +1,6 @@
 # Third-party notices
 
-**Halls of the Fallen · Windows playtest · 12 December 2026**
+**Halls of the Fallen · Windows playtest · 13 December 2026**
 
 The [HOTF license](LICENSE.md) applies only to the material it covers. Each third-party component remains subject to its own terms. Those terms control if they grant you additional rights or conflict with the HOTF license. This index supplements the notices distributed with individual builds. Component versions can change between releases.
 
@@ -14,7 +14,13 @@ The game uses Unreal Engine 5.8. The [playtest agreement](EULA.md#4-unreal-engin
 
 ## Windows launcher
 
-The following versions identify the launcher built for 0.3.8. The launcher can update independently of the game.
+### Launcher 1.0.0
+
+The Windows x64 launcher bundles Microsoft.NETCore.App 10.0.7 and Microsoft.WindowsDesktop.App 10.0.7. The installed launcher includes the runtime licenses and notices under `Notices/Microsoft.NETCore.App.Runtime.win-x64/` and `Notices/Microsoft.WindowsDesktop.App.Runtime.win-x64/`.
+
+### Earlier Electron launcher
+
+The following versions identify the Electron launcher built for 0.3.8. The launcher can update independently of the game.
 
 | Component | Attribution and terms | Where to find the notice |
 | --- | --- | --- |

@@ -5,8 +5,10 @@ Official Windows playtest and update channel for **Halls of the Fallen** (HOTF),
 ## Join the playtest
 
 1. Read the [playtest agreement](EULA.md).
-2. Download the Windows installer from [Releases](https://github.com/principialnostb/HOTF-Releases/releases).
+2. Download the [Windows x64 installer](https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe).
 3. Install the launcher and enter the invitation code you received from the team. Keep your code private.
+
+**Already using the previous Windows launcher?** Close it and open it again from your usual shortcut. Let it update automatically. You can keep your installed game and do not need to download the installer again.
 
 ## Sharing the game
 

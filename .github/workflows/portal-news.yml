@@ -41,7 +41,15 @@ jobs:
             files.has(base+'.json.gz') && files.has(base+'.pack.1'))
           if (game && !r.draft && !r.prerelease && r.published_at && !['deleted','unpublished'].includes(action)) {
             const {id,tag_name,name,body,published_at}=r
-            rows.push({id,tag_name,name,body,published_at,draft:false,prerelease:false})
+            const translation='translations/'+tag_name+'.ru.md'
+            let article=body
+            if (fs.existsSync(translation)) {
+              const ru=fs.readFileSync(translation,'utf8').trim()
+              const en=body.trim().replace(/from the assets below/i,'from the GitHub release')
+              article=ru+'\n\n'+en.replace(/^## /,'## English · ')
+              if(article.split('\n').filter(line=>line.trim()).length>160)throw Error('Article exceeds the WPF reader limit')
+            }
+            rows.push({id,tag_name,name,body:article,published_at,draft:false,prerelease:false})
           }
           rows.sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))
           fs.writeFileSync('news.json',JSON.stringify(rows,null,2)+'\n')

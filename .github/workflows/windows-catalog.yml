@@ -1,0 +1,53 @@
+name: Publish static Windows update catalog
+on:
+  release:
+    types: [published, edited, released, unpublished, deleted, prereleased]
+permissions:
+  contents: write
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update releases.json on site-news
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          printf '%s\n' '#!/bin/sh' 'echo "$GH_TOKEN"' > "$RUNNER_TEMP/askpass.sh"
+          chmod 700 "$RUNNER_TEMP/askpass.sh"
+          export GIT_ASKPASS="$RUNNER_TEMP/askpass.sh"
+          git config credential.username x-access-token
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin refs/heads/site-news
+            git checkout -q --detach FETCH_HEAD
+            node <<'JS'
+          const fs = require('node:fs')
+          const {action,release:r} = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH))
+          const files = new Set((r.assets || []).filter(a=>a.state==='uploaded').map(a=>a.name))
+          const game = /^v\d+\.\d+\.\d+$/.test(r.tag_name) && ['HallsOfTheFallen-game','HallsOfTheFallen-blocks'].some(base=>
+            files.has(base+'.json.gz') && files.has(base+'.pack.1'))
+          const live = !r.draft && !r.prerelease && r.published_at && !['deleted','unpublished'].includes(action)
+          const channel = JSON.parse(fs.readFileSync('releases.json')).filter(x=>x.tag_name!==r.tag_name && x.id!==r.id)
+          const shell = files.has('halls-launcher.json') && files.has('HallsOfTheFallen-Setup.exe')
+          if (live && (game || shell) && /^v\d+\.\d+\.\d+$/.test(r.tag_name)) {
+            const assets=(r.assets || []).filter(a=>a.state==='uploaded' &&
+              /^(?:HallsOfTheFallen-(?:game|blocks)\.(?:json\.gz|pack\.[1-9]\d*)|HallsOfTheFallen-Setup\.exe|halls-launcher\.json)$/.test(a.name))
+              .map(({name,size,digest,state})=>({name,size,digest,state})).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+            if (!assets.every(a=>Number.isSafeInteger(a.size) && a.size>0 && /^sha256:[a-f0-9]{64}$/.test(a.digest)))
+              throw Error('Missing asset size or checksum. Existing catalog retained.')
+            channel.push({id:r.id, tag_name:r.tag_name, draft:false, prerelease:false, assets})
+          }
+          channel.sort((a,b)=>b.tag_name.localeCompare(a.tag_name,'en',{numeric:true}))
+          fs.writeFileSync('releases.json',JSON.stringify(channel,null,2)+'\n')
+          console.log('Release',r.tag_name,'game assets',game,'launcher assets',shell,'versions',channel.length)
+          JS
+            git add -- releases.json
+            git diff --cached --quiet && exit 0
+            git commit -m 'Sync static Windows update checksums'
+            git push origin HEAD:refs/heads/site-news && exit 0
+          done
+          exit 1

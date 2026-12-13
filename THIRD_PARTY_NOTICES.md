@@ -14,7 +14,7 @@ The game uses Unreal Engine 5.8. The [playtest agreement](EULA.md#4-unreal-engin
 
 ## Windows launcher
 
-### Launcher 1.0.0
+### Launchers 1.0.0 and 1.0.1
 
 The Windows x64 launcher bundles Microsoft.NETCore.App 10.0.7 and Microsoft.WindowsDesktop.App 10.0.7. The installed launcher includes the runtime licenses and notices under `Notices/Microsoft.NETCore.App.Runtime.win-x64/` and `Notices/Microsoft.WindowsDesktop.App.Runtime.win-x64/`.
 

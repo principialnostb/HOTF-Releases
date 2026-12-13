@@ -29,7 +29,11 @@ jobs:
             const {action,release:r} = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH))
             const news = JSON.parse(fs.readFileSync('news.json'))
             const rows = news.filter(x=>x.tag_name!==r.tag_name && x.id!==r.id)
-            if (!r.draft && !r.prerelease && r.published_at && !['deleted','unpublished'].includes(action)) {
+            // Setup and Electron-only releases must not change the game version shown on the site or in WPF.
+            const files = new Set((r.assets || []).filter(a=>a.state==='uploaded').map(a=>a.name))
+            const game = /^v\d+\.\d+\.\d+$/.test(r.tag_name) && ['HallsOfTheFallen-game','HallsOfTheFallen-blocks'].some(base=>
+              files.has(base+'.json.gz') && files.has(base+'.pack.1'))
+            if (game && !r.draft && !r.prerelease && r.published_at && !['deleted','unpublished'].includes(action)) {
               const {id,tag_name,name,body,published_at}=r
               rows.push({id,tag_name,name,body,published_at})
             }

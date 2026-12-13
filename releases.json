@@ -1,0 +1,80 @@
+[
+  {
+    "id": 480030669,
+    "tag_name": "v0.3.9",
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "HallsOfTheFallen-Setup.exe",
+        "size": 75141120,
+        "digest": "sha256:eb25c03bd8920516c2572d1e59ff22f2887f7880015f70a096a5941658985f92",
+        "state": "uploaded"
+      },
+      {
+        "name": "halls-launcher.json",
+        "size": 147,
+        "digest": "sha256:78c64ef6446aa22f59a79a6c697adc1963fe8acb37902a2d9b3c418432e74d81",
+        "state": "uploaded"
+      }
+    ]
+  },
+  {
+    "id": 479824797,
+    "tag_name": "v0.3.8",
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "HallsOfTheFallen-Setup.exe",
+        "size": 75141120,
+        "digest": "sha256:eb25c03bd8920516c2572d1e59ff22f2887f7880015f70a096a5941658985f92",
+        "state": "uploaded"
+      },
+      {
+        "name": "HallsOfTheFallen-game.json.gz",
+        "size": 5082,
+        "digest": "sha256:19e1dd2717a62538eff841e7900c29e6180b922ad109456767d9852820ef4fe9",
+        "state": "uploaded"
+      },
+      {
+        "name": "HallsOfTheFallen-game.pack.1",
+        "size": 824567615,
+        "digest": "sha256:7e4b8ccbb618c8b92cff5a7e711fbef0975a40b9ce849f7604c05463afc329cd",
+        "state": "uploaded"
+      },
+      {
+        "name": "halls-launcher.json",
+        "size": 147,
+        "digest": "sha256:78c64ef6446aa22f59a79a6c697adc1963fe8acb37902a2d9b3c418432e74d81",
+        "state": "uploaded"
+      }
+    ]
+  },
+  {
+    "id": 479644973,
+    "tag_name": "v0.3.7",
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "HallsOfTheFallen-Setup.exe",
+        "size": 75141120,
+        "digest": "sha256:eb25c03bd8920516c2572d1e59ff22f2887f7880015f70a096a5941658985f92",
+        "state": "uploaded"
+      },
+      {
+        "name": "HallsOfTheFallen-game.json.gz",
+        "size": 4122,
+        "digest": "sha256:8a991ce000cd357b6b775e334f2ee4e9f1f9c2f5d1eef17e47b2ed5dd23f9281",
+        "state": "uploaded"
+      },
+      {
+        "name": "HallsOfTheFallen-game.pack.1",
+        "size": 843390350,
+        "digest": "sha256:76813f1824a994ddf4df07743e824331c40af373dd727ed49367d6c56bfa94cb",
+        "state": "uploaded"
+      }
+    ]
+  }
+]

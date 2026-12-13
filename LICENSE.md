@@ -1,7 +1,13 @@
 # Halls of the Fallen proprietary license
 
-**Version 1.0 · 12 December 2026**  
+**Version 1.1 · 14 December 2026**  
 © 2026 Gleb Karamyshev (principialnostb). All rights reserved.
+
+## Accepting the terms
+
+Before you activate an invitation code, read this [agreement](EULA.md) and the license. If you disagree, do not activate the code or play. In launchers that ask you to accept, you agree to both documents by selecting “Accept and continue”. You may decline after your code is verified.
+
+In older launchers without that prompt, your first successful manual activation of a code after you have been given an opportunity to review both documents constitutes the start of use and acceptance of that version. Receiving or holding a code, an automatic check, or an earlier activation does not constitute acceptance of a new version. These terms do not apply retroactively.
 
 ## Scope
 

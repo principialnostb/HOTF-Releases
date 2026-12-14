@@ -27,34 +27,17 @@ jobs:
           git config credential.username x-access-token
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin refs/heads/main
+          for script in compose.py translate.py; do
+            git show "FETCH_HEAD:$script" > "$RUNNER_TEMP/$script"
+          done
+          python3 -m venv "$RUNNER_TEMP/env"
+          py="$RUNNER_TEMP/env/bin/python"
+          "$py" -m pip install --only-binary=:all: ctranslate2==4.9.3 sentencepiece==0.2.3 || echo "::warning::Using English fallback if necessary"
           for attempt in 1 2 3; do
             git fetch --depth=1 origin refs/heads/site-news
             git checkout -q --detach FETCH_HEAD
-            node <<'JS'
-          const fs = require('node:fs')
-          const {action,release:r} = JSON.parse(fs.readFileSync(process.env.NEWS_EVENT))
-          const news = JSON.parse(fs.readFileSync('news.json'))
-          const rows = news.filter(x=>x.tag_name!==r.tag_name && x.id!==r.id)
-          // Setup and Electron-only releases must not change the game version shown on the site or in WPF.
-          const files = new Set((r.assets || []).filter(a=>a.state==='uploaded').map(a=>a.name))
-          const game = /^v\d+\.\d+\.\d+$/.test(r.tag_name) && ['HallsOfTheFallen-game','HallsOfTheFallen-blocks'].some(base=>
-            files.has(base+'.json.gz') && files.has(base+'.pack.1'))
-          if (game && !r.draft && !r.prerelease && r.published_at && !['deleted','unpublished'].includes(action)) {
-            const {id,tag_name,name,body,published_at}=r
-            const translation='translations/'+tag_name+'.ru.md'
-            let article=body
-            if (fs.existsSync(translation)) {
-              const ru=fs.readFileSync(translation,'utf8').trim()
-              const en=body.trim().replace(/from the assets below/i,'from the GitHub release')
-              article=ru+'\n\n'+en.replace(/^## /,'## English · ')
-              if(article.split('\n').filter(line=>line.trim()).length>160)throw Error('Article exceeds the WPF reader limit')
-            }
-            rows.push({id,tag_name,name,body:article,published_at,draft:false,prerelease:false})
-          }
-          rows.sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))
-          fs.writeFileSync('news.json',JSON.stringify(rows,null,2)+'\n')
-          console.log('Release',r.tag_name,'game assets',game,'news entries',rows.length)
-          JS
+            "$py" "$RUNNER_TEMP/compose.py" "$NEWS_EVENT" "$RUNNER_TEMP/translation-model"
             git add news.json
             git diff --cached --quiet && exit 0
             git commit -m 'Sync portal news with release event'

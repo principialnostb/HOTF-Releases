@@ -2,6 +2,10 @@
 
 Official Windows playtest and update channel for **Halls of the Fallen** (HOTF), created by [Gleb Karamyshev (principialnostb)](https://github.com/principialnostb).
 
+The Windows installer is public. Game files for 0.3.12 and later are delivered through the launcher with a valid invitation.
+
+Установщик доступен всем. Начиная с 0.3.12 файлы игры загружаются через лаунчер по действующему приглашению.
+
 ## Join the playtest
 
 1. Read the [agreement](EULA.md) and [license](LICENSE.md) before activating your invitation. [Соглашение](EULA.ru.md) · [Лицензия](LICENSE.ru.md) · [Version history / Архив](legal/README.md)

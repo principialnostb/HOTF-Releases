@@ -26,6 +26,7 @@ Halls of the Fallen is proprietary software. Public downloads give no general pe
 | Playing, hosting and sharing footage | [Playtest agreement](EULA.md) |
 | Authorship, permission requests and reporting copies | [Copyright notice](COPYRIGHT.md) |
 | The game title, HOTF name and logo | [Brand guidelines](TRADEMARK.md) |
+| Field recordings and earlier prototypes · Источники звука и ранние прототипы | [Credits / Источники](CREDITS.md) |
 | Engine, launcher, fonts and other components | [Third-party notices](THIRD_PARTY_NOTICES.md) |
 
 © 2026 Gleb Karamyshev. All rights reserved in the original Halls of the Fallen materials. Third-party components remain subject to their own licenses.

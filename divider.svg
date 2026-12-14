@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 64">
+<defs>
+ <linearGradient id="iron" x2="0" y2="1">
+ <stop stop-color="#bca784"/><stop offset=".35" stop-color="#625646"/><stop offset=".49" stop-color="#cfba93"/><stop offset=".58" stop-color="#605142"/><stop offset="1" stop-color="#211c19"/>
+ </linearGradient>
+ <linearGradient id="bone" x2=".22" y2="1">
+ <stop stop-color="#e2c99e"/><stop offset=".43" stop-color="#aa9069"/><stop offset=".7" stop-color="#756047"/><stop offset="1" stop-color="#493526"/>
+ </linearGradient>
+ <linearGradient id="edge"><stop stop-color="#79654e" stop-opacity="0"/><stop offset=".46" stop-color="#c1aa84"/><stop offset="1" stop-color="#7a664a"/></linearGradient>
+ <g id="thorn">
+ <path fill="#130f0d" stroke="#1a1510" stroke-width="2" d="M4 31L113 29L99 23L130 29L151 28L130 14L160 24L151 6L177 24L190 29L184 39L173 36L155 50L162 36L129 43L142 35Z"/>
+ <path fill="url(#iron)" d="M2 31L124 30L101 24L134 29L155 29L135 17L164 26L154 10L177 26L190 30L185 37L173 34L158 47L165 34L135 41L149 33Z"/>
+ <path fill="#302822" d="M26 32L169 31L145 38L162 32ZM158 15L176 28L167 27ZM167 33L183 32L174 33L162 42Z"/>
+ <path fill="none" stroke="url(#edge)" d="M1 31L94 28L81 24M35 35L107 34L94 38M109 20L147 27L128 13M149 4L173 22L169 12M129 45L158 38L151 51M55 29L36 26"/>
+ <path fill="#ad926b" d="M60 31L77 28L72 31L77 34ZM116 30L138 29L149 31L130 31ZM153 10L177 26L166 21ZM132 16L161 25L156 25Z"/>
+ <path fill="#771e17" stroke="#3b100e" d="M174 31L180 33L170 49L171 41L162 46ZM179 34L184 37L178 58L177 47L173 50Z"/>
+ </g>
+</defs>
+<use href="#thorn"/><use href="#thorn" transform="translate(400) scale(-1 1)"/>
+<circle cx="200" cy="30" r="22" fill="#180f0b" stroke="#785c3c"/>
+<path fill="url(#bone)" stroke="#21150f" stroke-width="2" d="M200 9C184 9 180 19 183 30L185 35L184 40L191 43L193 50L197 51L200 53L207 50L209 43L216 40L215 35L217 30C220 19 216 9 200 9Z"/>
+<path fill="#5b452f" d="M185 24L192 15L200 11L190 19L188 28L185 31ZM211 17L215 28L212 32L215 39L208 41L205 48L205 40L210 35L207 30Z"/>
+<path fill="#1c110b" d="M187 29Q188 25 197 31Q198 37 191 37Q187 36 187 29ZM213 29Q212 25 203 31Q202 37 209 37Q213 36 213 29ZM200 35L196 42L200 41L204 42ZM194 42L191 42L193 46ZM206 42L209 42L207 46Z"/>
+<path fill="none" stroke="#48301e" d="M202 10L199 16L203 17L198 24L200 19L196 17M193 47L200 49L207 47M196 45V51M200 45V52M204 45V51"/>
+<path fill="#e1c49a" d="M185 25L192 26L199 31L191 28ZM215 25L208 26L201 31L209 28ZM194 13L201 11L191 16Z"/>
+</svg>

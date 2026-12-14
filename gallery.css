@@ -1,0 +1,21 @@
+dialog#gallery{padding:0;width:min(1280px,96vw,151dvh);max-height:96dvh;background:#100e0c;border:1px solid #937145;box-shadow:0 12px 80px #000;overflow:auto;line-height:1.2}
+#gallery figure{position:relative;margin:0;background:#070605;isolation:isolate}
+#gallery #plate{display:block;width:100%;height:auto;max-height:71dvh;aspect-ratio:16/9;object-fit:contain;touch-action:pan-y}
+#gallery figcaption{position:absolute;inset:auto 0 0;padding:9% 9% 2.4%;background:linear-gradient(transparent,#070605ed);pointer-events:none}
+#gallery small{color:#ebc58a;font:600 clamp(10px,1vw,14px) Georgia;letter-spacing:.15em;text-transform:uppercase}
+#gallery h2{margin:.25em 0 0;font:normal clamp(21px,2.6vw,40px) Georgia;color:#fff1d2}
+#gallery button{padding:0;cursor:pointer;line-height:1}
+#gallery .step,#gallery .close{position:absolute;display:grid;place-items:center;width:clamp(34px,4vw,48px);aspect-ratio:1;border:1px solid #bb955680;background:#0d0a08c9;color:#f1d29e;z-index:2}
+#gallery .close{right:1.7%;top:3%;height:auto}
+#gallery .step{top:48%;transform:translateY(-50%);font:32px Georgia}
+#gallery .prev{left:1.7%}#gallery .next{right:1.7%}
+#gallery #strip{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(5px,1vw,14px);padding:1.6%;background:linear-gradient(#211911,#100d0b);border-top:1px solid #a87d45aa}
+#strip button{position:relative;opacity:.65;border:1px solid #65513c;transition:opacity .2s}
+#gallery #strip img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+#strip button[aria-current=true],#gallery button:hover,#gallery button:focus-visible{opacity:1;border-color:#efc480;box-shadow:0 0 0 1px #e6b764;color:#fff3dc}
+#strip button[aria-current=true]:after{content:'';position:absolute;bottom:-4px;left:calc(50% - 4px);width:8px;height:8px;background:#ffe0a6;transform:rotate(45deg)}
+#historyNews .language{position:absolute;right:60px;top:12px;z-index:2;background:#100d0be8;border:1px solid #876945;color:#f6d69d;height:36px;font:15px Georgia;padding:0 12px}
+@media(max-width:740px),(max-height:520px){#gallery #strip{grid-template-columns:repeat(4,1fr);padding:12px;gap:8px}#gallery figcaption{padding:12% 5% 4%}#gallery .close{top:6px;right:6px}#historyNews .language{top:7px;right:51px;padding:0 6px}#historyNews #archive{padding:0;margin:0;min-height:48px;align-items:stretch}#historyNews #archive button{width:auto;min-width:72px;flex:1 0 auto;padding:10px 6px;text-align:center}#historyNews #archive .headline{display:none}#historyNews #archive .stamp{margin:0;letter-spacing:0;font-size:13px}#gallery .step{top:39%}}
+@media(prefers-reduced-motion:reduce){#strip button{transition:none}}
+
+@media(max-height:520px){#historyNews #archive{margin-right:99px}#gallery #strip{grid-template-columns:repeat(8,1fr);padding:7px}}

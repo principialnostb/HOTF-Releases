@@ -2,9 +2,12 @@ const repo='https://github.com/principialnostb/HOTF-Releases/releases'
 const reader=document.querySelector('#historyNews')
 const archive=reader.querySelector('#archive')
 const page=reader.querySelector('.page')
-const labels={'v0.3.11':'Последний приют','v0.3.8':'Зал павших','v0.3.7':'Две новые комнаты'}
-const dateOf=r=>new Date(r.published_at).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric'})
-const art=r=>r.tag_name==='v0.3.8'?'hall.png':r.tag_name==='v0.3.7'?'desk.png':'altar.png'
+let lang='ru',catalog=[],activeTag
+const local=new Map(snapshot.map(r=>[r.tag_name,r]))
+function copyFor(r){return r['body_'+lang]||local.get(r.tag_name)?.['body_'+lang]||r.body_en||r.body||''}
+function titleFor(r){return copyFor(r).match(/^#+ (.+)/m)?.[1]?.trim()||r.name||r.tag_name}
+const dateOf=r=>new Date(r.published_at).toLocaleDateString(lang==='ru'?'ru-RU':'en-GB',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric'})
+const art=r=>r.tag_name==='v0.3.12'?'gallery/bell.png':r.tag_name==='v0.3.11'?'gallery/refuge.png':r.tag_name==='v0.3.8'?'hall.png':r.tag_name==='v0.3.7'?'desk.png':'altar.png'
 function add(parent,type,text,cls){
  const node=document.createElement(type)
  node.textContent=text
@@ -14,12 +17,11 @@ function add(parent,type,text,cls){
 }
 function heading(parent,r){
  add(parent,'small',r.tag_name+'　·　'+dateOf(r),'stamp')
- add(parent,'span',labels[r.tag_name]||r.name||'Обновление '+r.tag_name,'headline')
+ add(parent,'span',titleFor(r),'headline')
  parent.style.setProperty('--photo','url('+art(r)+')')
 }
 function articleFor(r){
- if(r.tag_name==='v0.3.8')return [...document.querySelector('#patch').content.querySelectorAll('h2,p')].slice(1)
- const body=r.tag_name==='v0.3.11'?snapshot.find(x=>x.tag_name===r.tag_name).body.split('\n').slice(1).join('\n'):r.tag_name==='v0.3.7'?'В крипте появились две новые комнаты и новые элементы декора. Тестовую комнату убрали.\n## Меню и запуск\nОбновили интерфейс. Лаунчер теперь получает обновления из нового публичного репозитория.':r.body
+ const body=copyFor(r).replace(/^#+ .+\r?\n/,'')
  const box=document.createElement('div')
  for(let line of (body||'').split('\n').map(s=>s.trim()).filter(Boolean)){
   add(box,/^#+ /.test(line)?'h2':'p',line.replace(/^#+ /,'').replace(/^[-*] /,'• ').replaceAll('**',''))
@@ -27,10 +29,13 @@ function articleFor(r){
  return [...box.children]
 }
 function selectRelease(r){
+ activeTag=r.tag_name
+ page.lang=lang
  for(const b of archive.children)b.setAttribute('aria-current',String(b.dataset.version===r.tag_name))
  page.replaceChildren()
  heading(add(page,'div','','panorama'),r)
  const copy=add(page,'div','','copy')
+ if(lang==='ru'&&r.translation==='machine'&&r.body_ru)add(copy,'small','Машинный перевод с английского')
  let group=copy
  for(const el of articleFor(r)){
   if(el.tagName==='H2'){
@@ -45,13 +50,14 @@ function selectRelease(r){
    group.append(p)
   }
  }
- const link=add(copy,'a','Открыть релиз на GitHub ↗')
+ const link=add(copy,'a',lang==='ru'?'Открыть релиз на GitHub ↗':'View on GitHub ↗')
  link.href=repo+'/tag/'+encodeURIComponent(r.tag_name)
  page.scrollTop=0
 }
 function render(rows){
  const list=rows.filter(r=>!r.draft&&!r.prerelease&&r.tag_name&&r.published_at).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))
  if(!list.length)return
+ catalog=list
  document.querySelector('#version').textContent=list[0].tag_name
  const recent=document.querySelector('#recent')
  recent.replaceChildren()
@@ -60,19 +66,18 @@ function render(rows){
   const b=add(archive,'button','')
   b.dataset.version=r.tag_name
   heading(b,r)
-  if(matchMedia('(max-width:740px)').matches)b.firstChild.textContent=r.tag_name
+  b.setAttribute('aria-label',r.tag_name+' '+titleFor(r))
+  if(matchMedia('(max-width:740px), (max-height:520px)').matches)b.firstChild.textContent=r.tag_name
   b.onclick=()=>selectRelease(r)
   if(i<2){
    const teaser=add(recent,'button','',i?'older':'feature')
    heading(teaser,r)
    if(i===0){
     add(teaser,'em','Новый патч')
-    const summary=r.tag_name==='v0.3.8'
-     ? 'Откройте второй путь в усыпальницу через Зал павших. Теперь в игре есть чат и список серверов.'
-     : articleFor(r).find(el=>el.tagName==='P')?.textContent.replace(/^• /,'')
+    const summary=articleFor(r).find(el=>el.tagName==='P')?.textContent.replace(/^• /,'')
     if(summary)add(teaser,'span',summary,'summary')
-    if(r.tag_name==='v0.3.11')add(teaser,'span','Таверна, мост и три скелета в крипте.','brief')
-    if(r.tag_name==='v0.3.8')add(teaser,'span','Новый путь в усыпальницу, чат и список серверов.','brief')
+    if(lang==='ru'&&r.tag_name==='v0.3.11')add(teaser,'span','Поход начинается в таверне.','brief')
+    if(lang==='ru'&&r.tag_name==='v0.3.8')add(teaser,'span','В усыпальницу ведут два пути.','brief')
    }
    teaser.onclick=()=>openReader(r)
   }
@@ -84,6 +89,15 @@ function render(rows){
  }
  document.querySelectorAll('[data-show=historyNews]').forEach(b=>b.onclick=()=>openReader(list[0]))
 }
+const language=reader.querySelector('.language')
+language.onclick=()=>{
+ lang=lang==='ru'?'en':'ru'
+ language.textContent=lang==='ru'?'EN':'RU'
+ language.setAttribute('aria-label',lang==='ru'?'Read in English':'Читать на русском')
+ render(catalog)
+ selectRelease(catalog.find(x=>x.tag_name===activeTag)||catalog[0])
+}
+reader.addEventListener('close',()=>{if(lang==='en'){lang='ru';language.textContent='EN';language.setAttribute('aria-label','Read in English');render(catalog)}})
 render(snapshot)
 
 // Read public static data only. Keep the bundled snapshot for offline use.
@@ -106,3 +120,4 @@ async function refreshReleases(){
 }
 refreshReleases()
 setInterval(()=>{if(!document.hidden)refreshReleases()},600000)
+if(location.hash==='#gallery')document.querySelector('nav [data-show=gallery]').click()

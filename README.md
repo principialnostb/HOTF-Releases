@@ -8,9 +8,9 @@ Official Windows playtest and update channel for **Halls of the Fallen** (HOTF),
 2. Download the [Windows x64 installer](https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe).
 3. Install the launcher and enter the invitation code you received from the team. Keep your code private.
 
-**Before activation** · In older launchers without an agreement prompt, successfully activating your code manually after the terms have been made available means you accept them. If prompted, use “Accept and continue” to agree. Receiving a code is not acceptance. [Version history and checksums](legal/README.md)
+**Required for all testers** · Accept the terms for the offered build before installing or playing, even with an existing invitation. In older launchers without an agreement prompt, successfully activating your code manually after the terms have been made available means you accept them. If prompted, use “Accept and continue” to agree. Receiving a code is not acceptance. [Version history and checksums](legal/README.md)
 
-**До активации** · В старом лаунчере без окна соглашения вы принимаете доступные для ознакомления условия при успешной активации кода вручную. В новом окне для согласия нажмите «Принять и продолжить». Получение кода не означает согласия.
+**Для всех участников** · До установки и запуска предложенной сборки примите её условия, даже если у вас уже есть активный код. В старом лаунчере без окна соглашения вы принимаете доступные для ознакомления условия при успешной активации кода вручную. В новом окне для согласия нажмите «Принять и продолжить». Получение кода не означает согласия.
 
 **Already using the previous Windows launcher?** Close it and open it again from your usual shortcut. Let it update automatically. You can keep your installed game and do not need to download the installer again.
 

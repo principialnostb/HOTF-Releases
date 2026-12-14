@@ -1,5 +1,25 @@
 [
   {
+    "id": 481056693,
+    "tag_name": "v0.3.12",
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "HallsOfTheFallen-Setup.exe",
+        "size": 77613056,
+        "digest": "sha256:f7dd483709f8834869868c7ec088e9bf9fe0eea6c6fa6b16d7554416a0c52748",
+        "state": "uploaded"
+      },
+      {
+        "name": "halls-launcher.json",
+        "size": 278,
+        "digest": "sha256:70c7679446b6569c32906e2de9a47b077ecba089c1760468118d68324123cf86",
+        "state": "uploaded"
+      }
+    ]
+  },
+  {
     "id": 480784015,
     "tag_name": "v0.3.11",
     "draft": false,

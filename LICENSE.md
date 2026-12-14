@@ -1,37 +1,36 @@
-# Halls of the Fallen proprietary license
+# Halls of the Fallen license
 
-**Version 1.2 · 14 December 2026**  
-© 2026 Gleb Karamyshev (principialnostb). All rights reserved.
+**Version 1.3 · 14 December 2026**
 
-## Accepting the terms
+© 2026 Gleb Karamyshev (principialnostb).
 
-Every tester must accept the agreement and license offered for a build before installing or playing that build, even if their invitation was activated earlier. An invitation alone grants no permission to play. If you decline, do not install or run the build offered under these terms. Rights already granted for earlier builds remain subject to the terms under which they were granted.
+## What this license covers
 
-Before you activate an invitation code, read this [agreement](EULA.md) and the license. If you disagree, do not activate the code or play. In launchers that ask you to accept, you agree to both documents by selecting “Accept and continue”. You may decline after your code is verified.
+This license covers the protected parts of the game, launcher, installer, updates and repository materials for which Gleb Karamyshev holds the relevant rights. Public access to a file does not make it open source or transfer ownership. The developer reserves all rights not granted here, subject to applicable law.
 
-In older launchers without that prompt, your first successful manual activation of a code after you have been given an opportunity to review both documents constitutes the start of use and acceptance of that version. Receiving or holding a code, an automatic check, or an earlier activation does not constitute acceptance of a new version. These terms do not apply retroactively.
+This license forms part of the [playtest agreement, version 1.3](EULA.md). Section 1 explains how to accept both documents. Having an invitation alone does not grant permission to play.
 
-## Scope
+## What you may do
 
-This license covers the original, protected portions of Halls of the Fallen (HOTF), its launcher, installer, updates and materials in this repository to the extent Gleb Karamyshev holds the relevant rights. The [copyright notice](COPYRIGHT.md) identifies the scope of that claim. The game is distributed in compiled form. No open-source license or transfer of ownership is offered for those portions.
+- Share the [official download link](https://github.com/principialnostb/HOTF-Releases/releases). You may install the official launcher to review the terms and check your invitation.
+- Once you accept, use official builds for personal, non-commercial play and testing, including in-game multiplayer, as described in sections 2 and 5 of the agreement. The license is free and non-exclusive. It applies worldwide wherever lawful and cannot be transferred.
+- Publish your gameplay and reviews under section 3 of the agreement. See the [name and logo guidelines](TRADEMARK.md).
 
-## Permission
+## What you may not do
 
-You may link to the [official distribution channel](https://github.com/principialnostb/HOTF-Releases/releases) and download the official installer for the playtest. Invited players may install, update and play the game, host in-game sessions and share gameplay media under the [playtest agreement](EULA.md). Use of the name and logo is described in the [brand guidelines](TRADEMARK.md).
+The following restrictions apply unless the agreement, the relevant rights holder’s separate written permission or applicable law allows the use.
 
-## Reserved uses
+- Do not upload game files to a mirror, repackage or distribute the game, launcher, installer, updates or modified clients, or include them in another product.
+- Do not sell, rent or sublicense copies. Do not sell or share invitations, bypass access controls, operate unauthorized commercial servers or charge others for access.
+- Do not extract, copy, convert or adapt protected assets for separate use, including in another game, an asset library or a commercial service.
+- Do not modify, disassemble, decompile or otherwise reverse engineer the distributed software.
+- Do not remove authorship or rights notices, claim another person’s work as your own or present an unofficial copy as an official release.
+- Do not use protected game material to create datasets for training AI models, or to train or fine-tune those models.
 
-The following uses are prohibited unless covered by the exceptions below, the playtest agreement or separate written permission from the relevant rights holder.
+## Exceptions and other rights
 
-- Mirror, repackage, redistribute, sell, rent, sublicense or bundle the game, installer, launcher, updates or any modified client.
-- Copy, extract, convert or adapt protected assets for separate use, including use in another game, an asset library or a commercial service.
-- Modify the distributed software, decompile, disassemble or reverse engineer it, or bypass invitation and access controls.
-- Operate unauthorized commercial servers, sell access or charge others to play.
-- Strip ownership notices, claim authorship of someone else's work or present a copy as an official release.
-- Use protected game materials to build training datasets or to train or fine-tune AI models.
+These restrictions do not override rights that applicable law protects, including any right to make a necessary backup or to study a program or decompile it for interoperability when the legal requirements are met.
 
-## Rights preserved
+[Third-party licenses](THIRD_PARTY_NOTICES.md) govern their own components. The [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) govern viewing and forking a public repository on GitHub. Those permissions remain in effect.
 
-All restrictions are subject to applicable law, including rights and exceptions that cannot be waived by contract. Nothing here limits rights granted independently under [third-party licenses](THIRD_PARTY_NOTICES.md) or the [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), including viewing and forking a public repository within GitHub. All other rights are reserved.
-
-For a proposed use outside these permissions, see [how to request permission](COPYRIGHT.md#permission-requests).
+[Request permission for another use](COPYRIGHT.md#permission-requests)

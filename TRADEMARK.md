@@ -1,12 +1,12 @@
 # Halls of the Fallen name and logo
 
-**Version 1.0 · 12 December 2026**
+**Version 1.3 · 14 December 2026**
 
 The title **Halls of the Fallen**, the abbreviation **HOTF** in connection with this game, and the project's logo identify the game created by Gleb Karamyshev. These guidelines make no claim of trademark registration or exclusive rights to the letters HOTF in unrelated contexts.
 
 ## Referring to the game
 
-- Use the title or abbreviation to identify the game in news, reviews, guides, streams and community discussion.
+- You may use the title or abbreviation to identify the game in news, reviews, guides, streams and community discussion.
 - The logo may appear as part of your own gameplay captures under the [playtest agreement](EULA.md).
 - Make independent fan pages and communities easy to distinguish from official ones. For example, “Halls of the Fallen — Unofficial Players’ Guide” clearly identifies a fan publication.
 - When directing people to downloads, link to the [official release page](https://github.com/principialnostb/HOTF-Releases/releases).

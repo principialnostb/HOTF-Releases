@@ -4,11 +4,11 @@
 Created by [Gleb Karamyshev (principialnostb)](https://github.com/principialnostb).  
 © 2026 Gleb Karamyshev. All rights reserved.
 
-## What this notice covers
+## What is protected
 
-The claim covers original expression in the game and its distribution materials to the extent protected by law and owned by Gleb Karamyshev. Examples include original code, text, interface artwork, models, textures, animation, audiovisual presentation, level design and creative choices in selecting, arranging and adapting material.
+Gleb Karamyshev claims rights in his own creative contributions to Halls of the Fallen. These may include code, writing, interface artwork, original reference art, level design and creative choices in producing, refining and combining models, textures, audio and animation. This claim covers specific creative work only to the extent that the author holds the relevant rights.
 
-Other creators retain their rights in their work. This notice makes no claim to general gameplay ideas, genres, methods, public-domain material or third-party components. See [third-party notices](THIRD_PARTY_NOTICES.md).
+Other authors and rights holders retain their rights. The developer claims no exclusive rights in genres, general game ideas or methods, public domain material or the work of others. See [third-party notices](THIRD_PARTY_NOTICES.md) and [credits](https://github.com/principialnostb/HOTF-Releases/blob/main/CREDITS.md).
 
 The [official releases](https://github.com/principialnostb/HOTF-Releases/releases) identify builds by version. Where provided, `SHA256SUMS.txt` lets you compare your download with the files listed for that version.
 

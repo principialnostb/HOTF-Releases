@@ -1,49 +1,43 @@
 # Halls of the Fallen playtest agreement
 
-**End User License Agreement · Version 1.2 · 14 December 2026**
+**Version 1.3 · 14 December 2026**
 
-This agreement is between you, the invited player, and Gleb Karamyshev (principialnostb), the developer of Halls of the Fallen. It covers the Windows playtest client, launcher, installer and updates supplied for the playtest.
+This agreement is between Gleb Karamyshev (principialnostb), the developer of Halls of the Fallen, and you, the invited tester. It covers the Windows game client, launcher, installer and updates offered for this playtest. The [license, version 1.3](LICENSE.md), is part of this agreement.
 
-Please review these terms before installing or playing. If you agree, you may use the software as described below. If you disagree, do not install or play under this agreement. Viewing this repository or following a link does not by itself record your acceptance.
+## 1. How you accept
 
-## Accepting the terms
+You may download, install, update and open the official launcher to review the terms and check your invitation. These steps alone do not constitute acceptance. Before you install or play the game, you must accept the terms offered for that build. This applies even if you already have a working code.
 
-Every tester must accept the agreement and license offered for a build before installing or playing that build, even if their invitation was activated earlier. An invitation alone grants no permission to play. If you decline, do not install or run the build offered under these terms. Rights already granted for earlier builds remain subject to the terms under which they were granted.
+- **If the launcher displays this agreement**, read both documents, check the box and select “Accept and continue”. That action concludes the agreement. Until you select that button, you can decline even after the launcher checks your code.
+- **If the launcher has no agreement window**, the start of use is your first successful manual activation of a code after you have been given access to both documents and told that activation means acceptance. By activating the code in those circumstances, you accept both documents.
+- **If your code was activated earlier**, an automatic check does not accept a new version for you. If the build requires new terms, use a launcher that shows them and asks for your acceptance.
 
-Before you activate an invitation code, read this agreement and the [license](LICENSE.md). If you disagree, do not activate the code or play. In launchers that ask you to accept, you agree to both documents by selecting “Accept and continue”. You may decline after your code is verified.
+If you disagree, select “Decline and exit” or close the window. In an older launcher, do not activate the code. Do not install or play the build offered under those terms.
 
-In older launchers without that prompt, your first successful manual activation of a code after you have been given an opportunity to review both documents constitutes the start of use and acceptance of that version. Receiving or holding a code, an automatic check, or an earlier activation does not constitute acceptance of a new version. These terms do not apply retroactively.
+A launcher with an agreement window stores your acceptance locally in your Windows profile. The record includes the time, language, launcher version, document version and hashes, and an identifier derived from your invitation or sign-in. It contains no readable invitation code. The launcher may ask again if the record is missing or invalid.
 
-## 1. Playing and hosting
+## 2. Playing and joining rooms
 
-Gleb Karamyshev grants you, free of charge, a limited, personal, non-exclusive, non-transferable license to download, install, update and run official copies on devices you control for your own non-commercial play and testing during your authorized participation.
+The developer grants you a free, personal, non-exclusive, non-transferable license to download, install, update and run official copies on devices you control for non-commercial play and testing. This license applies worldwide wherever lawful, for the period set out in section 5.
 
-You may play solo or use the game's multiplayer features to host or join rooms with other authorized testers. Keep your invitation code private. Do not sell or share access, bypass the invitation system or charge players to use a server.
+You may play solo, host rooms through the game and join rooms with other authorized testers. Keep your invitation private. Do not share or sell access, bypass access controls or charge others to join.
 
-## 2. Screenshots, streams and reviews
+## 3. Sharing gameplay
 
-You may capture and publish your own gameplay screenshots, videos, livestreams and reviews, including critical commentary. This permission covers game material visible or audible in the ordinary course of play to the extent the developer can authorize its use.
+You may edit and publish your own screenshots, gameplay videos, livestreams and reviews, including criticism. You may identify the game by name and show the logo as it appears during play. This permission covers only material seen or heard during normal play that the developer has the right to authorize.
 
-You may edit your recording and identify the game by name. Keep private codes and other players’ personal information out of public recordings. This permission does not cover distributing separate game files, isolated asset collections or a copy of the software. Respect any independent rights in third-party material. See the [brand guidelines](TRADEMARK.md).
-
-## 3. Copies and game assets
-
-Version 1.2 of the [proprietary license](LICENSE.md) forms part of these terms. Its permissions, reserved uses and exceptions apply here. In particular, do not redistribute the installer, launcher, updates or modified clients, reuse protected game assets in other projects, or use those materials for AI training without the necessary permission. Share the [release page](https://github.com/principialnostb/HOTF-Releases/releases) instead of uploading files.
-
-The developer and the respective rights holders retain ownership. [Third-party terms](THIRD_PARTY_NOTICES.md) govern the components they cover and take precedence for those components if terms conflict.
+Keep invitation codes and other players’ personal information out of public recordings. Permission to share gameplay does not include distributing builds or individual game assets. See the [license](LICENSE.md), [name and logo guidelines](TRADEMARK.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## 4. Unreal Engine
 
-You may use Epic's licensed technology only in the compiled form embedded in the game and only as necessary to exercise the permissions above. This agreement gives you no right to extract that technology or incorporate it into another project.
+You may use Unreal Engine technology only as compiled into the game, as an inseparable part of it and only as needed for the uses permitted here. This agreement does not authorize extracting that technology or incorporating it into another project.
 
-To the fullest extent permitted by applicable law, the developer, Epic Games, Inc., its affiliates and their licensors disclaim all representations, warranties, conditions and liabilities relating to the Unreal Engine technology included in the game. This includes any implied conditions or warranties of merchantability, fitness for a particular purpose and non-infringement.
+To the fullest extent allowed by applicable law, the developer, Epic Games, Inc., its affiliates and their licensors disclaim all representations, warranties, conditions and liabilities relating to the Unreal Engine technology included in the game. This includes implied warranties and conditions of merchantability, fitness for a particular purpose and non-infringement.
 
-## 5. Playtest duration and changes
+## 5. When access ends or the terms change
 
-This is software in development. Features, availability and save compatibility may change. Keep backups of any local data you want to preserve.
+The playtest license starts when you accept and ends when you withdraw, your invitation expires or is revoked, or the playtest ends, whichever comes first. You can withdraw at any time by uninstalling the software. When the license ends, stop playing and remove your playtest copies, subject to applicable law. Gameplay you lawfully published under section 3 may stay online.
 
-You can end participation at any time by uninstalling the software. When your invitation expires or is withdrawn, or the playtest ends, stop playing and remove your playtest copies, subject to applicable law. Ending participation does not by itself revoke permission for gameplay media lawfully published under section 2.
+Features and save compatibility may change during testing. Back up any local data you want to keep. A new edition applies only after you accept it. It does not change rights already granted for earlier builds or past uses. Mandatory rights and remedies, including consumer protections, remain in effect.
 
-This version describes the permissions offered on the date above. A later revision does not retroactively change permission for earlier use. Any rights or remedies that applicable law makes mandatory, including consumer protections, remain in effect.
-
-For questions or permission requests, see the [copyright notice](COPYRIGHT.md#permission-requests).
+[Questions and permission requests](COPYRIGHT.md#permission-requests)

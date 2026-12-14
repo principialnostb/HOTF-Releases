@@ -4,15 +4,19 @@ Official Windows playtest and update channel for **Halls of the Fallen** (HOTF),
 
 ## Join the playtest
 
-1. Before using a code, read the [playtest agreement](EULA.md) and [license](LICENSE.md). [Условия на русском](EULA.ru.md) · [Лицензия](LICENSE.ru.md)
-2. Download the [Windows x64 installer](https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe).
-3. Install the launcher and enter the invitation code you received from the team. Keep your code private.
+1. Read the [agreement](EULA.md) and [license](LICENSE.md) before activating your invitation. [Соглашение](EULA.ru.md) · [Лицензия](LICENSE.ru.md) · [Version history / Архив](legal/README.md)
+2. [Download the Windows x64 installer](https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe). You may install the launcher to read the terms. Keep your invitation code private.
+3. Accept the terms before installing or playing the game. If the launcher shows the agreement, check the box and select “Accept and continue”. In older launchers without this window, successful manual activation means acceptance once you have been given the terms and this notice. If you disagree, do not activate the code or play.
 
-**Required for all testers** · Accept the terms for the offered build before installing or playing, even with an existing invitation. In older launchers without an agreement prompt, successfully activating your code manually after the terms have been made available means you accept them. If prompted, use “Accept and continue” to agree. Receiving a code is not acceptance. [Version history and checksums](legal/README.md)
+**Already activated a code?** An automatic check cannot accept a new version for you. If an update requires new terms, use a launcher that shows them. To update the launcher, close it and reopen it from your usual shortcut.
 
-**Для всех участников** · До установки и запуска предложенной сборки примите её условия, даже если у вас уже есть активный код. В старом лаунчере без окна соглашения вы принимаете доступные для ознакомления условия при успешной активации кода вручную. В новом окне для согласия нажмите «Принять и продолжить». Получение кода не означает согласия.
+## Как начать игру
 
-**Already using the previous Windows launcher?** Close it and open it again from your usual shortcut. Let it update automatically. You can keep your installed game and do not need to download the installer again.
+1. До активации приглашения прочитайте [соглашение](EULA.ru.md) и [лицензию](LICENSE.ru.md).
+2. [Скачайте установщик для Windows x64](https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe). Лаунчер можно установить для ознакомления с условиями. Никому не передавайте код.
+3. До установки и запуска игры примите условия. Если лаунчер показывает соглашение, поставьте отметку и нажмите «Принять и продолжить». В прежнем лаунчере без такого окна успешная активация кода вручную означает согласие после того, как вам предоставили условия и это уведомление. При несогласии не активируйте код и не играйте.
+
+**Код уже активирован?** Автоматическая проверка не означает согласия с новой редакцией. Если обновление требует новых условий, используйте лаунчер, который их показывает. Для обновления лаунчера закройте его и снова откройте с привычного ярлыка.
 
 ## Sharing the game
 

@@ -1,8 +1,10 @@
 # Third-party notices
 
-**Halls of the Fallen · Windows playtest · 13 December 2026**
+**Halls of the Fallen · Windows playtest · 14 December 2026**
 
 The [HOTF license](LICENSE.md) applies only to the material it covers. Each third-party component remains subject to its own terms. Those terms control if they grant you additional rights or conflict with the HOTF license. This index supplements the notices distributed with individual builds. Component versions can change between releases.
+
+See [credits](https://github.com/principialnostb/HOTF-Releases/blob/main/CREDITS.md) for recording sources and legacy prototype textures. A credit identifies a source. It does not grant permission to reuse the material.
 
 ## Game runtime
 
@@ -10,7 +12,7 @@ Halls of the Fallen uses Unreal® Engine. Unreal® is a trademark or registered 
 
 Unreal® Engine © 1998–2026 Epic Games, Inc. All rights reserved.
 
-The game uses Unreal Engine 5.8. The [playtest agreement](EULA.md#4-unreal-engine) covers use of the embedded technology. Epic publishes its [Unreal Engine licensing terms](https://www.unrealengine.com/eula/unrealengine) separately. Engine libraries and fonts retain their respective notices, including those for the Roboto, Droid and Noto font families.
+The game uses Unreal Engine 5.8. The [playtest agreement](EULA.md#4-unreal-engine) covers use of the embedded technology. Epic publishes its [Unreal Engine licensing terms](https://www.unrealengine.com/eula/unreal) separately. Engine libraries and fonts retain their respective notices, including those for the Roboto, Droid and Noto font families.
 
 ## Windows launcher
 

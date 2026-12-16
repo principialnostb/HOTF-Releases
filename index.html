@@ -4,10 +4,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#08090b;color:#eee1c8;font:16px Georgia,serif}button,a{color:inherit;cursor:pointer;background:none;border:none;text-decoration:none;font:inherit;padding:0;transition:.25s}button:hover,a:hover{color:#ffdc95;text-shadow:0 0 15px #fd9a46}button:focus-visible,a:focus-visible{outline:2px solid #ffc874}
 main{position:relative;isolation:isolate;min-height:max(690px,100svh);display:grid;grid-template-rows:82px 1fr 122px;padding:0 5vw;overflow:hidden}
-main:before,#dust{position:absolute;inset:0;z-index:-1;pointer-events:none}
-main:before{content:'';background:linear-gradient(180deg,#040509b8,transparent 19%,transparent 69%,#060609 99%),radial-gradient(ellipse 32% 53% at 26% 48%,#05070adc,transparent),url(altar.png) center/cover no-repeat;background-color:#08090b}
-@media(min-aspect-ratio:19/10){main:before{background-size:cover;background-position:center 30%}}
-@media(max-aspect-ratio:3/2){main:before{background-size:cover;background-position:38% center}}
+main:before{position:absolute;inset:0;z-index:-1;pointer-events:none}
+main:before{content:'';background:linear-gradient(180deg,#040509b8,transparent 19%,transparent 69%,#060609 99%),radial-gradient(ellipse 32% 53% at 26% 48%,#05070adc,transparent)}
 header,nav,.brand,.audio,aside,.news,.shots,.cta,.line,footer{display:flex;align-items:center}header,aside,footer{justify-content:space-between;border-bottom:1px solid #cfa77448}
 .brand{gap:12px;letter-spacing:4px;font-size:21px;color:#edce95}nav{gap:3.3vw}nav,.audio,.small,.cta,.shots,footer{font:600 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:2px}
 .audio{gap:11px;color:#dfc59c}.audio i{display:flex;align-items:center;gap:3px;height:24px}.audio b{width:2px;height:7px;background:currentColor}.audio b:nth-child(even){height:14px}.audio b:nth-child(3){height:21px}.audio[aria-pressed=true] b{animation:pulse .65s infinite alternate}.audio b:nth-child(even){animation-delay:-.5s}@keyframes pulse{to{transform:scaleY(.28)}}
@@ -24,28 +22,67 @@ aside{border-top:1px solid #d9b67761;border-bottom:none}.news,.shots{gap:20px;te
 footer{padding:24px 5vw;color:#b9a98e;font-size:10px;border-top:1px solid #392e23}
 dialog{background:#101115;color:#e9dfcf;padding:38px;border:1px solid #967747;width:min(670px,94vw);max-height:88svh;line-height:1.65;box-shadow:0 20px 70px black}dialog::backdrop{background:#030408cb;backdrop-filter:blur(7px)}dialog h2{color:#f3d09a;font-weight:400;line-height:1.18}dialog a{color:#efc082;text-decoration:underline}dialog .cta{text-decoration:none;margin:25px auto}dialog button.close{position:absolute;right:13px;top:3px;font-size:28px}#gallery{width:min(1100px,95vw);padding:33px 15px 15px}#gallery img{width:100%;max-height:69svh;object-fit:contain}#gallery div{display:flex;justify-content:space-between}#gallery button{padding:0 10px;font-size:24px}
 @media(max-width:850px){section{width:52vw}nav{gap:17px;letter-spacing:1px}.audio span{display:none}.news img{width:95px}.shots img{display:none}}
-@media(max-width:660px){main{grid-template-rows:96px 1fr auto;min-height:max(740px,100svh)}main:before{background:linear-gradient(#05060844,#05060808 26%,#040508be 49%,#040508e8 90%),url(altar.png) 78% top/auto 84% no-repeat}header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between;gap:0;font-size:10px}section{width:100%;padding:128px 0 28px}h1{font-size:17vw}.tag{margin:20px 0 26px}.news{gap:12px}.news img{height:52px;width:78px}.news strong{font-size:21px}.small{font-size:10px;letter-spacing:1.4px}.shots{display:none}aside{padding:20px 0}.news{width:100%}.arrow{margin-left:auto}footer{letter-spacing:1px;font-size:9px}dialog{padding:32px 18px}}
-nav button{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;text-shadow:0 1px 5px #000} .tag{text-wrap:balance}@media(max-width:850px){nav button{font-size:11px;letter-spacing:.7px}}@media(max-width:660px){nav button{font-size:clamp(9px,2.85vw,12px);letter-spacing:.1px}nav{background:#07090c88;padding:9px 3px}.tag{max-width:275px;margin-inline:auto}}@media(max-width:365px){section .meta{font-size:11px;letter-spacing:0}}.rights-note{font:13px/1.6 Arial,sans-serif;color:#d4be99;margin:8px auto;text-align:center;text-shadow:0 1px 3px #000}.rights-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}.rights-note a:hover,.rights-note a:focus{color:#fff3d4}@media(max-width:500px){.rights-note a:last-child{display:block}} </style><link rel="stylesheet" href="menu.css">
-<link rel="stylesheet" href="news.css"><link rel="stylesheet" href="gallery.css"><main><div id="dust"></div>
+@media(max-width:660px){main{grid-template-rows:96px 1fr auto;min-height:max(740px,100svh)}main:before{background:linear-gradient(#05060844,#05060808 26%,#040508be 49%,#040508e8 90%)}header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between;gap:0;font-size:10px}section{width:100%;padding:128px 0 28px}h1{font-size:17vw}.tag{margin:20px 0 26px}.news{gap:12px}.news img{height:52px;width:78px}.news strong{font-size:21px}.small{font-size:10px;letter-spacing:1.4px}.shots{display:none}aside{padding:20px 0}.news{width:100%}.arrow{margin-left:auto}footer{letter-spacing:1px;font-size:9px}dialog{padding:32px 18px}}
+nav button{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;text-shadow:0 1px 5px #000} .tag{text-wrap:balance}@media(max-width:850px){nav button{font-size:11px;letter-spacing:.7px}}@media(max-width:660px){nav button{font-size:clamp(9px,2.85vw,12px);letter-spacing:.1px}nav{background:#07090c88;padding:9px 3px}.tag{max-width:275px;margin-inline:auto}}@media(max-width:365px){section .meta{font-size:11px;letter-spacing:0}}</style><link rel="stylesheet" href="menu.css?v=17">
+<link rel="stylesheet" href="news.css?v=17"><link rel="stylesheet" href="gallery.css"><main>
+<div id="altar" aria-hidden="true"><img src="altar.png" width="1672" height="941" alt=""><canvas width="1672" height="941"></canvas></div>
 <header><div class="brand">HOTF<span id="version" title="Версия игры"></span></div>
-<nav><button data-show="about">Об игре</button><button data-show="historyNews">Новости</button><button data-show="gallery">Галерея</button><button data-show="setup">Установка</button></nav>
-<button class="audio" aria-pressed="false" aria-label="Звук крипты"><i><b></b><b></b><b></b><b></b><b></b></i><span>Звук выкл</span></button></header>
+<nav><button data-show="about" data-en="About">Об игре</button><button data-show="historyNews" data-en="News">Новости</button><button data-show="gallery" data-en="Gallery">Галерея</button><button data-show="setup" data-en="Install">Установка</button></nav>
+<div class="tools"><button class="audio" aria-pressed="false" aria-label="Звук крипты"><i><b></b><b></b><b></b><b></b><b></b></i><span>Звук выкл</span></button>
+<button class="language" aria-label="Switch to English">EN</button></div></header>
 <section><h1>HALLS OF THE<img src="fallen_wordmark.png" alt="FALLEN"><i class="relic" aria-hidden="true"></i></h1>
-<p class="tag">Спускайтесь в крипту в одиночку или с друзьями</p>
-<a class="cta" href="https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Скачать лаунчер</a>
-<div class="meta"><svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M0 2L5.5 1.2V6H0ZM6.5 1L13 0V6H6.5ZM0 7H5.5V12L0 11ZM6.5 7H13V13L6.5 12Z"/></svg>Лаунчер 1.0.2 · Windows x64 · По приглашению</div><div class="rights-note"><a href="https://github.com/principialnostb/HOTF-Releases/blob/main/EULA.ru.md">Для игры нужно принять условия</a> · <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/EULA.md" lang="en">English</a> <a style="display:block" href="https://github.com/principialnostb/HOTF-Releases/blob/main/COPYRIGHT.ru.md">© 2026 Gleb Karamyshev</a></div></section>
-<article id="feed"><h2>Новости</h2><div id="recent"></div><button data-show="historyNews">Все новости　→</button></article><aside><a href="https://github.com/principialnostb/HOTF-Releases/releases">GitHub Releases ↗</a>
-<button class="shots" data-show="gallery"><img src="gallery/draw.png" alt=""><img src="gallery/king.png" alt="">Снимки игры</button></aside></main>
-<dialog id="historyNews" aria-label="Новости"><button class="language" aria-label="Read in English">EN</button><div class="library"><h2>Новости</h2><div id="archive"></div><a href="https://github.com/principialnostb/HOTF-Releases/releases">Архив на GitHub ↗</a></div><article tabindex="0" class="page"></article></dialog>
-<dialog id="about"><span class="small">Halls of the Fallen</span><h2>Дорога в крипту</h2><p>В таверне «Последний приют» можно дождаться друзей или сразу отправиться в путь одному. Спуститесь по лестнице за дверями под витражом. Внизу, над затопленным двором, тянется мост. Когда откроется решётка, вы услышите колокол.</p><p>По ту сторону моста, за туманом, дорога раздваивается. За железными воротами караульной вас ждёт Страж у саркофага. Лестница справа ведёт в Зал павших. Там вы встретите Короля.</p><button data-show="gallery">Посмотреть снимки →</button></dialog>
+<p class="tag" data-en="Descend into the crypt alone or with friends">Спускайтесь в крипту в одиночку или с друзьями</p>
+<a class="cta" href="https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg><span data-en="Download launcher">Скачать лаунчер</span></a>
+<div class="meta"><svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M0 2L5.5 1.2V6H0ZM6.5 1L13 0V6H6.5ZM0 7H5.5V12L0 11ZM6.5 7H13V13L6.5 12Z"/></svg><span data-en="Launcher 1.0.2 · Windows x64 · Invite only">Лаунчер 1.0.2 · Windows x64 · По приглашению</span></div>
+<div class="rights-note">
+ <div lang="ru">До установки игры примите <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/EULA.ru.md">соглашение</a> и <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/LICENSE.ru.md">лицензию</a>.</div>
+ <div lang="en">Before installing the game, accept the <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/EULA.md">EULA</a> and <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/LICENSE.md">license</a>.</div>
+ <a class="author" href="https://github.com/principialnostb/HOTF-Releases/blob/main/COPYRIGHT.ru.md">© 2026 Gleb Karamyshev</a>
+</div></section>
+<article id="feed"><h2 data-en="News">Новости</h2><div id="recent"></div><button data-show="historyNews" data-en="All news　→">Все новости　→</button></article><aside><a href="https://github.com/principialnostb/HOTF-Releases/releases">GitHub Releases ↗</a>
+<button class="shots" data-show="gallery"><img src="gallery/draw.png" alt=""><img src="gallery/king.png" alt=""><span data-en="Screenshots">Снимки игры</span></button></aside></main>
+<dialog id="historyNews" aria-label="Новости"><button class="language" aria-label="Read in English">EN</button><div class="library"><h2 data-en="News">Новости</h2><div id="archive"></div><a href="https://github.com/principialnostb/HOTF-Releases/releases" data-en="GitHub archive ↗">Архив на GitHub ↗</a></div><article tabindex="0" class="page"></article></dialog>
+<dialog id="about"><div class="russian"><span class="small">Halls of the Fallen</span><h2>Дорога в крипту</h2><p>В таверне «Последний приют» можно дождаться друзей или сразу отправиться в путь одному. Спуститесь по лестнице за дверями под витражом. Внизу, над затопленным двором, тянется мост. Когда откроется решётка, вы услышите колокол.</p><p>По ту сторону моста, за туманом, дорога раздваивается. За железными воротами караульной вас ждёт Страж у саркофага. Лестница справа ведёт в Зал павших. Там вы встретите Короля.</p></div><div class="english" lang="en"><span class="small">Halls of the Fallen</span><h2>The road to the crypt</h2>
+<p>Meet your friends at the Last Refuge or set out alone. Go through the doors beneath the stained glass and follow the stairs down to a bridge over the flooded courtyard. Listen for the bell as the gate opens.</p>
+<p>Cross the bridge and pass through the fog. The path splits in the guardroom. Beyond the iron gates, the Guardian stands by the sarcophagus. Take the stairs on the right to face the King in the Hall of the Fallen.</p></div>
+<button data-show="gallery" data-en="View screenshots →">Посмотреть снимки →</button></dialog>
 
-<dialog id="setup"><span class="small">Лаунчер 1.0.2 · Windows x64</span><h2>Как начать игру</h2><p>До активации прочитайте <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/EULA.ru.md">соглашение</a> и <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/LICENSE.ru.md">лицензию</a>. Для игры нужно принять оба документа, даже если у вас уже есть код.</p><p>Если лаунчер показывает соглашение, нажмите «Принять и продолжить» только при согласии. В старом лаунчере без окна соглашения вы принимаете условия при успешной активации кода вручную после ознакомления с этим уведомлением и получения доступа к условиям. Автоматическая проверка кода не означает согласия. Если вы не согласны, не активируйте код и не играйте.</p>
-<p>Скачайте и запустите HallsOfTheFallen-Setup.exe. В лаунчере введите код приглашения и нажмите «Продолжить». Выберите «Установить», а после загрузки — «Играть».</p>
-<p>Если у вас уже установлен прежний лаунчер, закройте его и откройте с привычного ярлыка. Дождитесь автоматического обновления. Скачивать установщик заново не нужно.</p>
-<p>Версия игры — <span id="setupVersion">0.3.12</span>. Для игры по сети она должна совпадать у всех участников.</p>
-<a class="cta" href="https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe">Скачать лаунчер</a></dialog>
+<dialog id="setup">
+<span class="small" data-en="Launcher 1.0.2 · Windows x64">Лаунчер 1.0.2 · Windows x64</span>
+<div class="russian">
+<h2>Как начать игру</h2>
+<p>До активации приглашения прочитайте <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/EULA.ru.md">соглашение</a> и <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/LICENSE.ru.md">лицензию</a>. Для установки и запуска игры нужно принять оба документа, даже если у вас уже есть код. Скачивание и установка лаунчера сами по себе не означают согласия.</p>
+<p>В лаунчере без окна соглашения первая успешная активация кода вручную после получения доступа к обоим документам и этого уведомления означает согласие с ними. Если не согласны, не активируйте код, не устанавливайте и не запускайте игру.</p>
+<ol>
+<li>Запустите HallsOfTheFallen-Setup.exe и нажмите «Установить». Лаунчер откроется автоматически.</li>
+<li>Введите личный код приглашения и нажмите «Продолжить». Никому не передавайте код.</li>
+<li>Если лаунчер покажет окно условий, выберите нужный язык и прочитайте оба документа до конца. Если согласны, поставьте отметку и нажмите «Принять и продолжить». Иначе выберите «Отказаться и выйти».</li>
+<li>Нажмите «Установить» в лаунчере. После загрузки нажмите «Играть».</li>
+</ol>
+<details open><summary>Если лаунчер уже установлен</summary>
+<p>Чтобы проверить обновления, закройте лаунчер и откройте его снова с привычного ярлыка. Автоматическая проверка кода не означает согласия с новыми условиями. Если для сборки требуется новая редакция, используйте лаунчер с окном соглашения.</p>
+</details>
+<p>Версия игры <span id="setupVersion" class="gameVersion">0.3.12</span>. Для игры по сети версии у всех участников должны совпадать.</p>
+</div>
+<div class="english" lang="en">
+<h2>How to play</h2>
+<p>Read the <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/EULA.md">playtest agreement (EULA)</a> and <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/LICENSE.md">license</a> before activating your invitation. You must accept both documents before installing or playing the game, even if you already have a code. Downloading or installing the launcher alone does not mean you accept the terms.</p>
+<p>In launchers without an agreement window, your first successful manual code activation after receiving access to both documents and this notice means you accept them. If you disagree, do not activate the code, install the game or play.</p>
+<ol>
+<li>Run HallsOfTheFallen-Setup.exe and select “Install”. The launcher will open automatically.</li>
+<li>Enter your invitation code and select “Continue”. Keep your code private.</li>
+<li>If the launcher displays the agreement, read both documents and scroll to the end. If you agree, check the box and select “Accept and continue”. Otherwise, select “Decline and exit”.</li>
+<li>Select “Install” in the launcher. When the download finishes, select “Play”.</li>
+</ol>
+<details open><summary>Already have the launcher?</summary>
+<p>Close it and reopen it from your usual shortcut to check for updates. An automatic code check cannot accept new terms for you. If a build requires new terms, use a launcher that shows the agreement.</p>
+</details>
+<p>Game version <span class="gameVersion">0.3.12</span>. Everyone in an online session needs the same version.</p>
+</div>
+<a class="cta" href="https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe"><span data-en="Download launcher">Скачать лаунчер</span></a></dialog>
 <dialog id="gallery" aria-label="Галерея"><figure><img id="plate" alt=""><figcaption aria-live="polite"><small></small><h2></h2></figcaption><button class="step prev" aria-label="Назад">‹</button><button class="step next" aria-label="Вперёд">›</button></figure><div id="strip"></div></dialog>
-<script src="gallery/index.js"></script><script src="gallery.js"></script><script>
+<script src="gallery/index.js"></script><script>
+let lang="ru"
 document.querySelectorAll('dialog').forEach(d=>{
  let x=document.createElement('button');x.className='close';x.textContent='×';x.ariaLabel='Закрыть';x.onclick=()=>d.close();d.prepend(x)
  d.onclick=e=>{if(e.target===d&& !d.matches(':hover'))d.close()}
@@ -53,16 +90,9 @@ document.querySelectorAll('dialog').forEach(d=>{
 document.querySelectorAll('[data-show]').forEach(el=>el.onclick=()=>{
  document.querySelector('dialog[open]')?.close()
  if(el.dataset.show==='gallery')show(0)
- if(el.dataset.show==='setup')document.querySelector('#setupVersion').textContent=document.querySelector('#version').textContent.replace(/^v/,'')||'0.3.12'
+ if(el.dataset.show==='setup')for(const v of document.querySelectorAll('.gameVersion'))v.textContent=document.querySelector('#version').textContent.replace(/^v/,'')||'0.3.12'
  document.getElementById(el.dataset.show).showModal()
 })
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- for(let i=0;i<52;i++){
- let el=document.createElement('i')
- el.style.cssText='position:absolute;width:2px;height:2px;background:#ffc576;box-shadow:0 0 6px 1px #ff712a;border-radius:100%;left:'+Math.random()*100+'%;top:'+(46+Math.random()*50)+'%'
- document.querySelector('#dust').append(el)
- el.animate([{opacity:0},{opacity:.83,offset:.34},{opacity:0,transform:'translate(40px,-220px)'}],{iterations:Infinity,duration:5000+Math.random()*10000,delay:-Math.random()*15000})
- }}
 let ctx
 const audio=document.querySelector('.audio')
 audio.onclick=async()=>{
@@ -75,13 +105,43 @@ audio.onclick=async()=>{
  }}
  const on=audio.ariaPressed!=='true'
  if(on)await ctx.resume();else await ctx.suspend()
- audio.ariaPressed=String(on);audio.querySelector('span').textContent=on?'Звук вкл':'Звук выкл'
+ audio.ariaPressed=String(on)
+ audioLabel()
 }
-</script><script src="snapshot.js?feed=gallery312"></script><script src="news.js?feed=gallery312"></script></html>
-
-
-
-
-
-
-
+function audioLabel(){
+ const on=audio.ariaPressed==='true'
+ audio.querySelector('span').textContent=lang==='ru'?(on?'Звук вкл':'Звук выкл'):(on?'Sound on':'Sound off')
+ audio.ariaLabel=lang==='ru'?'Звук крипты':'Crypt ambience'
+}
+function setLanguage(code){
+ lang=code==='en'?'en':'ru'
+ const ru=lang==='ru'
+ document.documentElement.lang=lang
+ for(const el of document.querySelectorAll('[data-en]')){
+  el.dataset.ru??=el.textContent
+  el.textContent=ru?el.dataset.ru:el.dataset.en
+ }
+ document.querySelector('#version').title=ru?'Версия игры':'Game version'
+ document.querySelector('.author').href='https://github.com/principialnostb/HOTF-Releases/blob/main/'+(ru?'COPYRIGHT.ru.md':'COPYRIGHT.md')
+ for(const button of document.querySelectorAll('.language')){
+  button.textContent=ru?'EN':'RU'
+  button.ariaLabel=ru?'Switch to English':'Переключить на русский'
+ }
+ for(const button of document.querySelectorAll('.close'))button.ariaLabel=ru?'Закрыть':'Close'
+ document.querySelector('#historyNews').ariaLabel=ru?'Новости':'News'
+ document.querySelector('#gallery').ariaLabel=ru?'Галерея':'Gallery'
+ document.querySelector('.prev').ariaLabel=ru?'Назад':'Previous'
+ document.querySelector('.next').ariaLabel=ru?'Вперёд':'Next'
+ audioLabel()
+ document.dispatchEvent(new Event('languagechange'))
+}
+for(const button of document.querySelectorAll('.language'))button.onclick=()=>{
+ setLanguage(lang==='ru'?'en':'ru')
+ try{localStorage.setItem('hotf.lang',lang)}catch{}
+}
+try{lang=localStorage.getItem('hotf.lang')||lang}catch{}
+setLanguage(lang)
+</script>
+<script src="altar.js?v=17"></script>
+<script src="gallery.js?v=17"></script>
+<script src="snapshot.js?feed=gallery312"></script><script src="news.js?feed=altar17"></script></html>

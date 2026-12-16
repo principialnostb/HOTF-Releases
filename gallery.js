@@ -6,15 +6,15 @@ function show(step=0){
  frame=(frame+step+plates.length)%plates.length
  const item=plates[frame]
  plate.src='gallery/'+item.key+'.png'
- plate.alt=item.ru+' — '+item.areaRu
- gallery.querySelector('small').textContent=String(frame+1).padStart(2,'0')+' / '+String(plates.length).padStart(2,'0')+'　 ·　 '+item.areaRu
- gallery.querySelector('h2').textContent=item.ru
+ const area=lang==='ru'?item.areaRu:item.areaEn
+ plate.alt=item[lang]+' — '+area
+ gallery.querySelector('small').textContent=String(frame+1).padStart(2,'0')+' / '+String(plates.length).padStart(2,'0')+'　 ·　 '+area
+ gallery.querySelector('h2').textContent=item[lang]
  Array.from(strip.children).forEach((el,i)=>el.setAttribute('aria-current',String(i===frame)))
 }
 plates.forEach((item,i)=>{
  const b=document.createElement('button'),img=new Image()
- b.title=item.ru
- b.setAttribute('aria-label',item.ru)
+
  img.alt=''
  img.loading='lazy'
  img.src='gallery/'+item.key+'.png'
@@ -36,3 +36,13 @@ plate.onpointerdown=e=>{origin=e.clientX;plate.setPointerCapture(e.pointerId)}
 plate.onpointerup=e=>{if(Math.abs(e.clientX-origin)>36)show(e.clientX<origin?1:-1);origin=undefined}
 plate.ondragstart=()=>false
 
+
+function galleryLabels(){
+ Array.from(strip.children).forEach((b,i)=>{
+  b.title=plates[i][lang]
+  b.setAttribute('aria-label',b.title)
+ })
+ if(gallery.open)show(0)
+}
+document.addEventListener('languagechange',galleryLabels)
+galleryLabels()

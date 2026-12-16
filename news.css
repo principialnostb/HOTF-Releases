@@ -75,10 +75,7 @@
  }
  @media(max-aspect-ratio:3/2){main{--crop-x:.38}}
  @media(min-aspect-ratio:19/10){main{--crop-y:.3}}
- main:before{
-  background-size:100% 100%,100% 100%,var(--art-width) var(--art-height);
-  background-position:center,center,var(--art-left) var(--art-top);
- }
+ #altar{width:var(--art-width);height:var(--art-height);left:var(--art-left);top:var(--art-top);translate:none}
  #feed{
   position:absolute;
   margin:0;

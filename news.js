@@ -2,7 +2,7 @@ const repo='https://github.com/principialnostb/HOTF-Releases/releases'
 const reader=document.querySelector('#historyNews')
 const archive=reader.querySelector('#archive')
 const page=reader.querySelector('.page')
-let lang='ru',catalog=[],activeTag
+let catalog=[],activeTag
 const local=new Map(snapshot.map(r=>[r.tag_name,r]))
 function copyFor(r){return r['body_'+lang]||local.get(r.tag_name)?.['body_'+lang]||r.body_en||r.body||''}
 function titleFor(r){return copyFor(r).match(/^#+ (.+)/m)?.[1]?.trim()||r.name||r.tag_name}
@@ -54,9 +54,10 @@ function selectRelease(r){
  link.href=repo+'/tag/'+encodeURIComponent(r.tag_name)
  page.scrollTop=0
 }
-function render(rows){
+function render(rows,fromCache=false){
  const list=rows.filter(r=>!r.draft&&!r.prerelease&&r.tag_name&&r.published_at).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))
  if(!list.length)return
+ if(fromCache&&catalog.length&&Date.parse(list[0].published_at)<Date.parse(catalog[0].published_at))return
  catalog=list
  document.querySelector('#version').textContent=list[0].tag_name
  const recent=document.querySelector('#recent')
@@ -73,7 +74,7 @@ function render(rows){
    const teaser=add(recent,'button','',i?'older':'feature')
    heading(teaser,r)
    if(i===0){
-    add(teaser,'em','Новый патч')
+    add(teaser,'em',lang==='ru'?'Новый патч':'Latest update')
     const summary=articleFor(r).find(el=>el.tagName==='P')?.textContent.replace(/^• /,'')
     if(summary)add(teaser,'span',summary,'summary')
     if(lang==='ru'&&r.tag_name==='v0.3.11')add(teaser,'span','Поход начинается в таверне.','brief')
@@ -89,15 +90,10 @@ function render(rows){
  }
  document.querySelectorAll('[data-show=historyNews]').forEach(b=>b.onclick=()=>openReader(list[0]))
 }
-const language=reader.querySelector('.language')
-language.onclick=()=>{
- lang=lang==='ru'?'en':'ru'
- language.textContent=lang==='ru'?'EN':'RU'
- language.setAttribute('aria-label',lang==='ru'?'Read in English':'Читать на русском')
+document.addEventListener('languagechange',()=>{
  render(catalog)
- selectRelease(catalog.find(x=>x.tag_name===activeTag)||catalog[0])
-}
-reader.addEventListener('close',()=>{if(lang==='en'){lang='ru';language.textContent='EN';language.setAttribute('aria-label','Read in English');render(catalog)}})
+ if(reader.open&&catalog.length)selectRelease(catalog.find(x=>x.tag_name===activeTag)||catalog[0])
+})
 render(snapshot)
 
 // Read public static data only. Keep the bundled snapshot for offline use.
@@ -108,7 +104,10 @@ function applyFeed(rows){
  if(reader.open)reader.addEventListener('close',()=>render(rows),{once:true})
  else render(rows)
 }
-try{applyFeed(JSON.parse(localStorage.getItem(cacheKey)))}catch{}
+try{
+ const cached=JSON.parse(localStorage.getItem(cacheKey))
+ if(Array.isArray(cached))render(cached,true)
+}catch{}
 async function refreshReleases(){
  try{
   const res=await fetch(feedUrl,{cache:'no-cache'})

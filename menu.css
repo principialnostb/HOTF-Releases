@@ -51,3 +51,45 @@ h1 .relic{
 }
 #version{font:13px Arial;color:#dbc299;letter-spacing:1px;border-left:1px solid #977749;padding:4px 0 4px 15px}
 @media(max-width:850px){#version{font-size:12px;padding-left:9px}.brand{gap:8px}}
+
+#altar{position:absolute;z-index:-2;pointer-events:none;aspect-ratio:1672/941;height:84%;left:78%;top:0;translate:-78% 0}
+#altar img,#altar canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(min-width:661px) and (max-aspect-ratio:4/5){
+ #altar{height:100%;left:38%;translate:-38% 0}
+}
+.tools{display:flex;align-items:center;gap:clamp(12px,2vw,32px)}
+.tools .language{font:600 14px Arial;letter-spacing:1px;color:#edce95;padding:8px 0 8px 14px;border-left:1px solid #977749}
+html[lang=ru] .english,html[lang=en] .russian{display:none}
+.rights-note{font:14px/1.5 Arial,sans-serif;color:#e5d5be;margin:10px auto 0;text-align:center;text-wrap:balance;text-shadow:0 1px 4px #000}
+.rights-note a,#setup p a{color:#edcb97;text-decoration:underline;text-underline-offset:3px}
+.rights-note a:hover,.rights-note a:focus,#setup p a:hover{color:#fff3d4}
+.rights-note .author{display:inline-block;margin-top:5px;font-size:12px;color:#cabda6;text-decoration:none}
+#setup ol{padding-left:1.35em}
+#setup li{padding-left:.2em;margin-bottom:.6em}
+#setup summary{color:#edcb97;cursor:pointer}
+#setup .cta{letter-spacing:.01em}
+#setup .small{padding-right:25px}
+@media(max-width:1050px){.audio span{display:none}.rights-note{font-size:13px}}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ main{height:auto;min-height:100dvh;overflow:clip}
+ section{padding-block:12px}
+ .rights-note{font-size:13px}
+ header{flex-wrap:wrap}
+ nav{order:3;width:100%;justify-content:space-between;gap:0}
+}
+@media(max-width:740px) and (aspect-ratio > 4/5){
+ main{grid-template-rows:80px 1fr 50px}
+}
+@media(max-height:520px){
+ .rights-note{font-size:12px;line-height:1.4;margin-top:5px}
+ .rights-note .author{margin:2px 0 0}
+ section{padding-block:4px}
+}
+@media(max-height:520px) and (min-width:741px){main{height:auto;min-height:100dvh}}
+@media(prefers-reduced-motion:reduce){.audio[aria-pressed=true] b{animation:none}button,a{transition:none}}
+
+#recent .feature .headline{white-space:normal;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%}
+.rights-note{display:flex;align-items:center;flex-direction:column}
+html[lang=en] .rights-note [lang=en]{order:-1}
+@media(max-width:420px){nav button{font-size:clamp(13px,3.8vw,16px)}.rights-note{font-size:12px}}
+@media(max-width:660px){#setup{overflow-wrap:anywhere}#setup .cta{font-size:17px}}

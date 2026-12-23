@@ -62,7 +62,7 @@ nav button{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;text-sha
 <details open><summary>Если лаунчер уже установлен</summary>
 <p>Чтобы проверить обновления, закройте лаунчер и откройте его снова с привычного ярлыка. Автоматическая проверка кода не означает согласия с новыми условиями. Если для сборки требуется новая редакция, используйте лаунчер с окном соглашения.</p>
 </details>
-<p>Версия игры <span id="setupVersion" class="gameVersion">0.3.14</span>. Для игры по сети версии у всех участников должны совпадать.</p>
+<p>Версия игры <span id="setupVersion" class="gameVersion">0.3.15</span>. Для игры по сети версии у всех участников должны совпадать.</p>
 </div>
 <div class="english" lang="en">
 <h2>How to play</h2>
@@ -77,7 +77,7 @@ nav button{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;text-sha
 <details open><summary>Already have the launcher?</summary>
 <p>Close it and reopen it from your usual shortcut to check for updates. An automatic code check cannot accept new terms for you. If a build requires new terms, use a launcher that shows the agreement.</p>
 </details>
-<p>Game version <span class="gameVersion">0.3.14</span>. Everyone in an online session needs the same version.</p>
+<p>Game version <span class="gameVersion">0.3.15</span>. Everyone in an online session needs the same version.</p>
 </div>
 <a class="cta" href="https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe"><span data-en="Download launcher">Скачать лаунчер</span></a></dialog>
 <dialog id="gallery" aria-label="Галерея"><figure><img id="plate" alt=""><figcaption aria-live="polite"><small></small><h2></h2></figcaption><button class="step prev" aria-label="Назад">‹</button><button class="step next" aria-label="Вперёд">›</button></figure><div id="strip"></div></dialog>
@@ -90,7 +90,7 @@ document.querySelectorAll('dialog').forEach(d=>{
 document.querySelectorAll('[data-show]').forEach(el=>el.onclick=()=>{
  document.querySelector('dialog[open]')?.close()
  if(el.dataset.show==='gallery')show(0)
- if(el.dataset.show==='setup')for(const v of document.querySelectorAll('.gameVersion'))v.textContent=document.querySelector('#version').textContent.replace(/^v/,'')||'0.3.14'
+ if(el.dataset.show==='setup')for(const v of document.querySelectorAll('.gameVersion'))v.textContent=document.querySelector('#version').textContent.replace(/^v/,'')||'0.3.15'
  document.getElementById(el.dataset.show).showModal()
 })
 let ctx
@@ -144,4 +144,4 @@ setLanguage(lang)
 </script>
 <script src="altar.js?v=17"></script>
 <script src="gallery.js?v=17"></script>
-<script src="snapshot.js?feed=choir314"></script><script src="news.js?feed=choir314"></script></html>
+<script src="snapshot.js?feed=roan315"></script><script src="news.js?feed=roan315"></script></html>

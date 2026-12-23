@@ -7,7 +7,7 @@ const local=new Map(snapshot.map(r=>[r.tag_name,r]))
 function copyFor(r){return r['body_'+lang]||local.get(r.tag_name)?.['body_'+lang]||r.body_en||r.body||''}
 function titleFor(r){return copyFor(r).match(/^#+ (.+)/m)?.[1]?.trim()||r.name||r.tag_name}
 const dateOf=r=>new Date(r.published_at).toLocaleDateString(lang==='ru'?'ru-RU':'en-GB',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric'})
-const art=r=>r.tag_name==='v0.3.14'?'gallery/choir.png':r.tag_name==='v0.3.13'?'gallery/king.png':r.tag_name==='v0.3.12'?'gallery/bell.png':r.tag_name==='v0.3.11'?'gallery/refuge.png':r.tag_name==='v0.3.8'?'hall.png':r.tag_name==='v0.3.7'?'desk.png':'altar.png'
+const art=r=>r.tag_name==='v0.3.15'?'gallery/refuge.png':r.tag_name==='v0.3.14'?'gallery/choir.png':r.tag_name==='v0.3.13'?'gallery/king.png':r.tag_name==='v0.3.12'?'gallery/bell.png':r.tag_name==='v0.3.11'?'gallery/refuge.png':r.tag_name==='v0.3.8'?'hall.png':r.tag_name==='v0.3.7'?'desk.png':'altar.png'
 function add(parent,type,text,cls){
  const node=document.createElement(type)
  node.textContent=text

@@ -1,5 +1,17 @@
 [
   {
+    "id": 494029222,
+    "tag_name": "v0.3.15",
+    "name": "Halls of the Fallen 0.3.15 · Roan, the Ferryman",
+    "published_at": "2026-12-23T04:57:38Z",
+    "draft": false,
+    "prerelease": false,
+    "translation": "reviewed",
+    "body_en": "## Roan, the Ferryman\n\nAt the long table in the Last Refuge sits Roan, a former ferryman. He has a small favour to ask. Hear him out and he may ask to join you on the way down into the mist.\n\nIn solo play, Roan gets up from the bench, follows you through the tavern and descends into the crypt with you. He stays out of multiplayer sessions.\n\nWe mentioned Roan in the 0.3.14 notes, but he was missing from that build. This patch brings him into the game.\n\n## Updating\n\nThe launcher and the game now update separately. If your copy of 0.3.14 is intact, the game update downloads about 123 MB and reuses the assets already on your PC.",
+    "body_ru": "## Роан, бывший паромщик\n\nВ «Последнем приюте» за длинным столом сидит Роан. У него к вам небольшая просьба. Если разговор сложится, он попросится с вами вниз, в туман.\n\nВ одиночной игре Роан встаёт со скамьи, идёт следом и вместе с вами спускается в подземелье. В сетевой игре он не появляется.\n\nМы рассказали о Роане в заметках к 0.3.14, но в той сборке его не было. Исправили эту ошибку.\n\n## Обновление\n\nЛаунчер и игра теперь обновляются отдельно. Для перехода с исправной 0.3.14 нужно скачать около 123 МБ игровых данных. Установленные ресурсы остаются на диске.",
+    "body": "## Роан, бывший паромщик\n\nВ «Последнем приюте» за длинным столом сидит Роан. У него к вам небольшая просьба. Если разговор сложится, он попросится с вами вниз, в туман.\n\nВ одиночной игре Роан встаёт со скамьи, идёт следом и вместе с вами спускается в подземелье. В сетевой игре он не появляется.\n\nМы рассказали о Роане в заметках к 0.3.14, но в той сборке его не было. Исправили эту ошибку.\n\n## Обновление\n\nЛаунчер и игра теперь обновляются отдельно. Для перехода с исправной 0.3.14 нужно скачать около 123 МБ игровых данных. Установленные ресурсы остаются на диске.\n\n## English · Roan, the Ferryman\n\nAt the long table in the Last Refuge sits Roan, a former ferryman. He has a small favour to ask. Hear him out and he may ask to join you on the way down into the mist.\n\nIn solo play, Roan gets up from the bench, follows you through the tavern and descends into the crypt with you. He stays out of multiplayer sessions.\n\nWe mentioned Roan in the 0.3.14 notes, but he was missing from that build. This patch brings him into the game.\n\n## Updating\n\nThe launcher and the game now update separately. If your copy of 0.3.14 is intact, the game update downloads about 123 MB and reuses the assets already on your PC."
+  },
+  {
     "id": 493906744,
     "tag_name": "v0.3.14",
     "name": "Halls of the Fallen 0.3.14 · The High Choir",

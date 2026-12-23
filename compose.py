@@ -9,6 +9,8 @@ def compose(event, folder, model):
     rows=[row for row in json.loads(data.read_text(encoding='utf-8')) if row.get('id')!=r['id'] and row['tag_name']!=r['tag_name']]
     files={a['name'] for a in r.get('assets',[]) if a['state']=='uploaded'}
     game=any({base+'.json.gz',base+'.pack.1'}<=files for base in ('HallsOfTheFallen-game','HallsOfTheFallen-blocks'))
+    # Game-only releases carry a descriptor. Standalone launcher tags stay out of news.
+    game=game or "halls-game.json" in files
     game=game or {"halls-launcher.json","HallsOfTheFallen-Setup.exe"}<=files and r["tag_name"] not in ("v0.3.9","v0.3.10")
     tag=r['tag_name']
     if (game and re.fullmatch(r'v\d+\.\d+\.\d+',tag) and not r['draft'] and not r['prerelease']

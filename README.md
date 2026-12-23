@@ -6,6 +6,10 @@ The Windows installer is public. Game files for 0.3.12 and later are delivered t
 
 Установщик доступен всем. Начиная с 0.3.12 файлы игры загружаются через лаунчер по действующему приглашению.
 
+The launcher checks for its own updates before checking the game. Your first installation downloads the full game. Later updates reuse matching data already on your PC.
+
+Лаунчер сначала проверяет обновления для себя, затем для игры. При первой установке игра загружается целиком. При обновлении лаунчер использует подходящие данные с диска и докачивает недостающие.
+
 ## Join the playtest
 
 1. Read the [agreement](EULA.md) and [license](LICENSE.md) before activating your invitation. [Соглашение](EULA.ru.md) · [Лицензия](LICENSE.ru.md) · [Version history / Архив](legal/README.md)

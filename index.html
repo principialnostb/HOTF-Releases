@@ -24,7 +24,7 @@ dialog{background:#101115;color:#e9dfcf;padding:38px;border:1px solid #967747;wi
 @media(max-width:850px){section{width:52vw}nav{gap:17px;letter-spacing:1px}.audio span{display:none}.news img{width:95px}.shots img{display:none}}
 @media(max-width:660px){main{grid-template-rows:96px 1fr auto;min-height:max(740px,100svh)}main:before{background:linear-gradient(#05060844,#05060808 26%,#040508be 49%,#040508e8 90%)}header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between;gap:0;font-size:10px}section{width:100%;padding:128px 0 28px}h1{font-size:17vw}.tag{margin:20px 0 26px}.news{gap:12px}.news img{height:52px;width:78px}.news strong{font-size:21px}.small{font-size:10px;letter-spacing:1.4px}.shots{display:none}aside{padding:20px 0}.news{width:100%}.arrow{margin-left:auto}footer{letter-spacing:1px;font-size:9px}dialog{padding:32px 18px}}
 nav button{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;text-shadow:0 1px 5px #000} .tag{text-wrap:balance}@media(max-width:850px){nav button{font-size:11px;letter-spacing:.7px}}@media(max-width:660px){nav button{font-size:clamp(9px,2.85vw,12px);letter-spacing:.1px}nav{background:#07090c88;padding:9px 3px}.tag{max-width:275px;margin-inline:auto}}@media(max-width:365px){section .meta{font-size:11px;letter-spacing:0}}</style><link rel="stylesheet" href="menu.css?v=17">
-<link rel="stylesheet" href="news.css?v=17"><link rel="stylesheet" href="gallery.css"><main>
+<link rel="stylesheet" href="news.css?v=17"><link rel="stylesheet" href="gallery.css?v=314"><main>
 <div id="altar" aria-hidden="true"><img src="altar.png" width="1672" height="941" alt=""><canvas width="1672" height="941"></canvas></div>
 <header><div class="brand">HOTF<span id="version" title="Версия игры"></span></div>
 <nav><button data-show="about" data-en="About">Об игре</button><button data-show="historyNews" data-en="News">Новости</button><button data-show="gallery" data-en="Gallery">Галерея</button><button data-show="setup" data-en="Install">Установка</button></nav>
@@ -33,7 +33,7 @@ nav button{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;text-sha
 <section><h1>HALLS OF THE<img src="fallen_wordmark.png" alt="FALLEN"><i class="relic" aria-hidden="true"></i></h1>
 <p class="tag" data-en="Descend into the crypt alone or with friends">Спускайтесь в крипту в одиночку или с друзьями</p>
 <a class="cta" href="https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg><span data-en="Download launcher">Скачать лаунчер</span></a>
-<div class="meta"><svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M0 2L5.5 1.2V6H0ZM6.5 1L13 0V6H6.5ZM0 7H5.5V12L0 11ZM6.5 7H13V13L6.5 12Z"/></svg><span data-en="Launcher 1.0.3 · Windows x64 · Invite only">Лаунчер 1.0.3 · Windows x64 · По приглашению</span></div>
+<div class="meta"><svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M0 2L5.5 1.2V6H0ZM6.5 1L13 0V6H6.5ZM0 7H5.5V12L0 11ZM6.5 7H13V13L6.5 12Z"/></svg><span data-en="Launcher 1.0.4 · Windows x64 · Invite only">Лаунчер 1.0.4 · Windows x64 · По приглашению</span></div>
 <div class="rights-note">
  <div lang="ru">До установки игры примите <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/EULA.ru.md">соглашение</a> и <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/LICENSE.ru.md">лицензию</a>.</div>
  <div lang="en">Before installing the game, accept the <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/EULA.md">EULA</a> and <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/LICENSE.md">license</a>.</div>
@@ -42,13 +42,13 @@ nav button{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;text-sha
 <article id="feed"><h2 data-en="News">Новости</h2><div id="recent"></div><button data-show="historyNews" data-en="All news　→">Все новости　→</button></article><aside><a href="https://github.com/principialnostb/HOTF-Releases/releases">GitHub Releases ↗</a>
 <button class="shots" data-show="gallery"><img src="gallery/draw.png" alt=""><img src="gallery/king.png" alt=""><span data-en="Screenshots">Снимки игры</span></button></aside></main>
 <dialog id="historyNews" aria-label="Новости"><button class="language" aria-label="Read in English">EN</button><div class="library"><h2 data-en="News">Новости</h2><div id="archive"></div><a href="https://github.com/principialnostb/HOTF-Releases/releases" data-en="GitHub archive ↗">Архив на GitHub ↗</a></div><article tabindex="0" class="page"></article></dialog>
-<dialog id="about"><div class="russian"><span class="small">Halls of the Fallen</span><h2>Дорога в крипту</h2><p>В таверне «Последний приют» можно дождаться друзей или сразу отправиться в путь одному. Спуститесь по лестнице за дверями под витражом. Внизу, над затопленным двором, тянется мост. Когда откроется решётка, вы услышите колокол.</p><p>По ту сторону моста, за туманом, дорога раздваивается. За железными воротами караульной вас ждёт Страж у саркофага. Лестница справа ведёт в Зал павших. Там вы встретите Короля.</p></div><div class="english" lang="en"><span class="small">Halls of the Fallen</span><h2>The road to the crypt</h2>
+<dialog id="about"><div class="russian"><span class="small">Halls of the Fallen</span><h2>Дорога в крипту</h2><p>В таверне «Последний приют» можно дождаться друзей или сразу отправиться в путь одному. Спуститесь по лестнице за дверями под витражом. Внизу, над затопленным двором, тянется мост. Когда откроется решётка, вы услышите колокол.</p><p>За туманом лежат караульная и усыпальница. Через Зал павших дорога уходит к собору. Во дворе, у колодца, за решёткой скрывается часовня Короля скелетов.</p></div><div class="english" lang="en"><span class="small">Halls of the Fallen</span><h2>The road to the crypt</h2>
 <p>Meet your friends at the Last Refuge or set out alone. Go through the doors beneath the stained glass and follow the stairs down to a bridge over the flooded courtyard. Listen for the bell as the gate opens.</p>
-<p>Cross the bridge and pass through the fog. The path splits in the guardroom. Beyond the iron gates, the Guardian stands by the sarcophagus. Take the stairs on the right to face the King in the Hall of the Fallen.</p></div>
+<p>Beyond the mist lie the guardroom and the tomb. The road through the Hall of the Fallen leads to the cathedral. In the courtyard by the well, a portcullis guards the Skeleton King’s chapel.</p></div>
 <button data-show="gallery" data-en="View screenshots →">Посмотреть снимки →</button></dialog>
 
 <dialog id="setup">
-<span class="small" data-en="Launcher 1.0.3 · Windows x64">Лаунчер 1.0.3 · Windows x64</span>
+<span class="small" data-en="Launcher 1.0.4 · Windows x64">Лаунчер 1.0.4 · Windows x64</span>
 <div class="russian">
 <h2>Как начать игру</h2>
 <p>До активации приглашения прочитайте <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/EULA.ru.md">соглашение</a> и <a href="https://github.com/principialnostb/HOTF-Releases/blob/main/LICENSE.ru.md">лицензию</a>. Для установки и запуска игры нужно принять оба документа, даже если у вас уже есть код. Скачивание и установка лаунчера сами по себе не означают согласия.</p>
@@ -62,7 +62,7 @@ nav button{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;text-sha
 <details open><summary>Если лаунчер уже установлен</summary>
 <p>Чтобы проверить обновления, закройте лаунчер и откройте его снова с привычного ярлыка. Автоматическая проверка кода не означает согласия с новыми условиями. Если для сборки требуется новая редакция, используйте лаунчер с окном соглашения.</p>
 </details>
-<p>Версия игры <span id="setupVersion" class="gameVersion">0.3.13</span>. Для игры по сети версии у всех участников должны совпадать.</p>
+<p>Версия игры <span id="setupVersion" class="gameVersion">0.3.14</span>. Для игры по сети версии у всех участников должны совпадать.</p>
 </div>
 <div class="english" lang="en">
 <h2>How to play</h2>
@@ -77,11 +77,11 @@ nav button{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;text-sha
 <details open><summary>Already have the launcher?</summary>
 <p>Close it and reopen it from your usual shortcut to check for updates. An automatic code check cannot accept new terms for you. If a build requires new terms, use a launcher that shows the agreement.</p>
 </details>
-<p>Game version <span class="gameVersion">0.3.13</span>. Everyone in an online session needs the same version.</p>
+<p>Game version <span class="gameVersion">0.3.14</span>. Everyone in an online session needs the same version.</p>
 </div>
 <a class="cta" href="https://github.com/principialnostb/HOTF-Releases/releases/latest/download/HallsOfTheFallen-Setup.exe"><span data-en="Download launcher">Скачать лаунчер</span></a></dialog>
 <dialog id="gallery" aria-label="Галерея"><figure><img id="plate" alt=""><figcaption aria-live="polite"><small></small><h2></h2></figcaption><button class="step prev" aria-label="Назад">‹</button><button class="step next" aria-label="Вперёд">›</button></figure><div id="strip"></div></dialog>
-<script src="gallery/index.js"></script><script>
+<script src="gallery/index.js?v=314"></script><script>
 let lang="ru"
 document.querySelectorAll('dialog').forEach(d=>{
  let x=document.createElement('button');x.className='close';x.textContent='×';x.ariaLabel='Закрыть';x.onclick=()=>d.close();d.prepend(x)
@@ -90,7 +90,7 @@ document.querySelectorAll('dialog').forEach(d=>{
 document.querySelectorAll('[data-show]').forEach(el=>el.onclick=()=>{
  document.querySelector('dialog[open]')?.close()
  if(el.dataset.show==='gallery')show(0)
- if(el.dataset.show==='setup')for(const v of document.querySelectorAll('.gameVersion'))v.textContent=document.querySelector('#version').textContent.replace(/^v/,'')||'0.3.13'
+ if(el.dataset.show==='setup')for(const v of document.querySelectorAll('.gameVersion'))v.textContent=document.querySelector('#version').textContent.replace(/^v/,'')||'0.3.14'
  document.getElementById(el.dataset.show).showModal()
 })
 let ctx
@@ -144,4 +144,4 @@ setLanguage(lang)
 </script>
 <script src="altar.js?v=17"></script>
 <script src="gallery.js?v=17"></script>
-<script src="snapshot.js?feed=seal313"></script><script src="news.js?feed=seal313"></script></html>
+<script src="snapshot.js?feed=choir314"></script><script src="news.js?feed=choir314"></script></html>

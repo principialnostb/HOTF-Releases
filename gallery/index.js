@@ -1,5 +1,37 @@
 const plates=[
   {
+    "key": "choir",
+    "ru": "Высокий хор",
+    "en": "The High Choir",
+    "areaRu": "Собор",
+    "areaEn": "Cathedral",
+    "original": "Work/CastleLab/HighChoir/Chapel06/NaveIn.png"
+  },
+  {
+    "key": "refectory",
+    "ru": "Очаг в трапезной",
+    "en": "The refectory hearth",
+    "areaRu": "Собор",
+    "areaEn": "Cathedral",
+    "original": "Work/CastleLab/HighChoir/Chapel06/Hearth.png"
+  },
+  {
+    "key": "well",
+    "ru": "Двор с колодцем",
+    "en": "The well court",
+    "areaRu": "Собор",
+    "areaEn": "Cathedral",
+    "original": "Work/CastleLab/HighChoir/Chapel06/WellRoad.png"
+  },
+  {
+    "key": "portcullis",
+    "ru": "У входа в часовню",
+    "en": "At the chapel gate",
+    "areaRu": "Собор",
+    "areaEn": "Cathedral",
+    "original": "Work/CastleLab/HighChoir/Chapel06/Grille.png"
+  },
+  {
     "key": "refuge",
     "ru": "Вид с галереи",
     "en": "From the gallery",

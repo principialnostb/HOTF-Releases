@@ -1,5 +1,17 @@
 const snapshot=[
   {
+    "id": 505412075,
+    "tag_name": "v0.3.17",
+    "name": "Halls of the Fallen 0.3.17 · The Last Watch",
+    "published_at": "2026-12-31T13:45:32Z",
+    "draft": false,
+    "prerelease": false,
+    "translation": "reviewed",
+    "body_en": "## The Last Watch\n\nVersion 0.3.16 shipped with the old health bar. We fixed the build so the knight in the red cloak, the steel health bar and the greatsword now appear in all three HUD profiles.\n\nYour saved sizes and positions carry over. We’ve removed the older style options for now.",
+    "body_ru": "## Последний караул\n\nВ 0.3.16 у игроков осталась прежняя шкала здоровья. Исправили ошибку сборки. Теперь во всех трёх профилях интерфейса видны рыцарь в красном плаще, стальная шкала здоровья и двуручник.\n\nСохранённые размеры и положение элементов остаются на месте. Переключение на прежние варианты оформления пока убрали.",
+    "body": "## Последний караул\n\nВ 0.3.16 у игроков осталась прежняя шкала здоровья. Исправили ошибку сборки. Теперь во всех трёх профилях интерфейса видны рыцарь в красном плаще, стальная шкала здоровья и двуручник.\n\nСохранённые размеры и положение элементов остаются на месте. Переключение на прежние варианты оформления пока убрали.\n\n## English · The Last Watch\n\nVersion 0.3.16 shipped with the old health bar. We fixed the build so the knight in the red cloak, the steel health bar and the greatsword now appear in all three HUD profiles.\n\nYour saved sizes and positions carry over. We’ve removed the older style options for now."
+  },
+  {
     "id": 505320909,
     "tag_name": "v0.3.16",
     "name": "Halls of the Fallen 0.3.16 · The Lich",

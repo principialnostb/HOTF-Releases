@@ -7,7 +7,7 @@ const local=new Map(snapshot.map(r=>[r.tag_name,r]))
 function copyFor(r){return r['body_'+lang]||local.get(r.tag_name)?.['body_'+lang]||r.body_en||r.body||''}
 function titleFor(r){return copyFor(r).match(/^#+ (.+)/m)?.[1]?.trim()||r.name||r.tag_name}
 const dateOf=r=>new Date(r.published_at).toLocaleDateString(lang==='ru'?'ru-RU':'en-GB',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric'})
-const art=r=>r.tag_name==='v0.3.16'?'gallery/lich.png':r.tag_name==='v0.3.15'?'gallery/refuge.png':r.tag_name==='v0.3.14'?'gallery/choir.png':r.tag_name==='v0.3.13'?'gallery/king.png':r.tag_name==='v0.3.12'?'gallery/bell.png':r.tag_name==='v0.3.11'?'gallery/refuge.png':r.tag_name==='v0.3.8'?'hall.png':r.tag_name==='v0.3.7'?'desk.png':'altar.png'
+const art=r=>r.tag_name==='v0.3.17'?'gallery/watch.png':r.tag_name==='v0.3.16'?'gallery/lich.png':r.tag_name==='v0.3.15'?'gallery/refuge.png':r.tag_name==='v0.3.14'?'gallery/choir.png':r.tag_name==='v0.3.13'?'gallery/king.png':r.tag_name==='v0.3.12'?'gallery/bell.png':r.tag_name==='v0.3.11'?'gallery/refuge.png':r.tag_name==='v0.3.8'?'hall.png':r.tag_name==='v0.3.7'?'desk.png':'altar.png'
 function add(parent,type,text,cls){
  const node=document.createElement(type)
  node.textContent=text
@@ -19,6 +19,16 @@ function heading(parent,r){
  add(parent,'small',r.tag_name+'　·　'+dateOf(r),'stamp')
  add(parent,'span',titleFor(r),'headline')
  parent.style.setProperty('--photo','url('+art(r)+')')
+ if(r.tag_name==='v0.3.17'){
+  if(parent.classList.contains('feature') && matchMedia('(min-width:741px) and (min-height:650px)').matches){
+   parent.style.background='linear-gradient(transparent calc(100% - 205 * var(--u)),#070504 calc(100% - 178 * var(--u))),var(--photo) left bottom calc(178 * var(--u)) / cover no-repeat'
+  }
+  if(parent.classList.contains('panorama')){
+   parent.style.background='linear-gradient(90deg,transparent 15%,#070504de 52%),var(--photo) left bottom / cover'
+   parent.style.alignItems='end'
+   parent.style.textAlign='right'
+  }
+ }
 }
 function articleFor(r){
  const body=copyFor(r).replace(/^#+ .+\r?\n/,'')
@@ -75,7 +85,7 @@ function render(rows,fromCache=false){
    heading(teaser,r)
    if(i===0){
     add(teaser,'em',lang==='ru'?'Новый патч':'Latest update')
-    const summary=articleFor(r).find(el=>el.tagName==='P')?.textContent.replace(/^• /,'')
+    const summary=r.tag_name==='v0.3.17'?(lang==='ru'?'Рыцарь и стальная шкала здоровья теперь во всех профилях.':'The knight and steel health bar now appear in every HUD profile.'):articleFor(r).find(el=>el.tagName==='P')?.textContent.replace(/^• /,'')
     if(summary)add(teaser,'span',summary,'summary')
     if(lang==='ru'&&r.tag_name==='v0.3.11')add(teaser,'span','Поход начинается в таверне.','brief')
     if(lang==='ru'&&r.tag_name==='v0.3.8')add(teaser,'span','В усыпальницу ведут два пути.','brief')
